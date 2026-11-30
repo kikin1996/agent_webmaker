@@ -2,7 +2,9 @@
    Stránka Výběr bytu (vyber-bytu.html) — doplňuje styles.css
    ========================================================================== */
 
-.site-header--solid { position: relative; background: #39443d; }
+.site-header--solid { position: relative; background: var(--ink); }
+
+.site-header--solid .site-header__inner { border-bottom: 0; }
 
 .picker-page { padding-top: 72px; }
 
@@ -16,16 +18,9 @@
 
 .picker-page__heading .section-label { margin-bottom: 34px; }
 
-.picker-page h1 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(44px, 6vw, 82px);
-  font-weight: 400;
-  letter-spacing: -.055em;
-  line-height: .99;
-}
+.picker-page h1 { margin: 0; }
 
-.picker-page h1 em { color: var(--accent); font-weight: 400; }
+.picker-page h1 em { color: var(--accent); }
 
 .picker-page__subtitle { min-height: 1.5em; margin: 20px 0 0; color: var(--muted); font-size: 13px; }
 

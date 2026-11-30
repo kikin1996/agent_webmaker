@@ -3,213 +3,306 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#26302b">
+    <meta name="theme-color" content="#171717">
     <meta name="description" content="Čtrnáct moderních apartmánů v Mariánské, v srdci Krušných hor. Najděte své místo pro odpočinek i investici.">
     <title>Apartmány Mariánská — Klid Krušných hor</title>
     <link rel="preconnect" href="https://apartmany-marianska.cz">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Semi+Condensed:wght@400;500&family=Gelasio:ital,wght@0,400;0,500;1,400&display=swap">
     <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add("js-reveal");</script>
     <script src="script.js" defer></script>
   </head>
   <body>
     <header class="site-header" id="top">
-      <a class="brand" href="#top" aria-label="Apartmány Mariánská — úvod">
-        <span class="brand__eyebrow">APARTMÁNY</span>
-        <span class="brand__name">MARIÁNSKÁ<span class="brand__period">.</span></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-        <span class="menu-toggle__label">Menu</span>
-        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
-      </button>
-      <nav class="navigation" id="primary-navigation" aria-label="Hlavní navigace">
-        <a href="#projekt">Projekt</a>
-        <a href="#apartmany">Apartmány</a>
-        <a href="vyber-bytu.html">Výběr bytu</a>
-        <a href="#lokalita">Lokalita</a>
-        <a href="#ke-stazeni">Ke stažení</a>
-        <a class="navigation__contact" href="#kontakt">Kontakt <span aria-hidden="true">↗</span></a>
-      </nav>
+      <div class="site-header__inner">
+        <a class="brand" href="#top" aria-label="Apartmány Mariánská — úvod">
+          <span class="brand__name">MARIÁNSKÁ</span>
+          <span class="brand__eyebrow">APARTMÁNY</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="menu-toggle__label">Menu</span>
+          <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <nav class="navigation" id="primary-navigation" aria-label="Hlavní navigace">
+          <a href="#projekt" class="is-current">Projekt</a>
+          <a href="vyber-bytu.html">Výběr bytu</a>
+          <a href="#lokalita">Lokalita</a>
+          <a href="#standardy">Standardy</a>
+          <a href="#harmonogram">Harmonogram</a>
+          <a href="#ke-stazeni">Ke stažení</a>
+          <a class="navigation__contact" href="#kontakt">Mám zájem</a>
+        </nav>
+      </div>
     </header>
 
     <main>
+      <!-- ÚVOD -->
       <section class="hero" aria-labelledby="hero-title">
-        <img
-          class="hero__image"
-          src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/1aaaa-scaled.jpg"
-          alt="Apartmánový dům zasazený do zeleně Krušných hor"
-          fetchpriority="high"
-        >
+        <img class="hero__image" src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/1aaaa-scaled.jpg" alt="Apartmánový dům Mariánská obklopený lesy Krušných hor" fetchpriority="high">
         <div class="hero__veil"></div>
-        <div class="hero__content">
-          <p class="eyebrow hero__eyebrow">MARIÁNSKÁ · KRUŠNÉ HORY</p>
-          <h1 id="hero-title"><span>Blíž přírodě.</span><br><em>Dál od všedních dní.</em></h1>
-          <p class="hero__intro">Čtrnáct moderních apartmánů pro vlastní chvíle klidu i chytrou investici.</p>
-          <a class="button button--light" href="vyber-bytu.html">
-            <span>Výběr bytu</span><span class="button__arrow" aria-hidden="true">↘</span>
+        <div class="container hero__content">
+          <h1 id="hero-title">
+            <span class="hero__line hero__line--display">Blíž přírodě</span>
+            <span class="hero__line hero__line--serif">Dál od všedních</span>
+            <span class="hero__line hero__line--serif">dní</span>
+          </h1>
+          <p class="hero__intro">Čtrnáct moderních apartmánů v srdci Krušných hor — pro vlastní chvíle klidu i&nbsp;chytrou investici.</p>
+          <a class="button button--outline-light hero__button" href="vyber-bytu.html">
+            <span>Vybrat byt</span><svg class="button__arrow" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h14M9.5 .5 14 5l-4.5 4.5"/></svg>
           </a>
         </div>
-        <a class="hero__scroll" href="#projekt" aria-label="Přejít na další sekci"><span></span></a>
+        <a class="hero__scroll" href="#projekt" aria-label="Přejít na další sekci">
+          <svg viewBox="0 0 52 26" aria-hidden="true"><path d="M1 1l25 24L51 1"/></svg>
+        </a>
       </section>
 
-      <section class="intro section-wrap" id="projekt" aria-labelledby="intro-title">
-        <div class="section-label"><span>01</span> Projekt</div>
-        <div class="intro__grid">
-          <div class="intro__heading">
-            <p class="eyebrow">Místo pro váš příběh</p>
-            <h2 id="intro-title">Hory, které<br><em>se stanou domovem.</em></h2>
-          </div>
-          <div class="intro__copy">
-            <p class="lead">Apartmány Mariánská nabízejí pohodlné zázemí v srdci Krušných hor — pro víkendy v přírodě, delší pobyty i vlastní investici.</p>
-            <p>Malebná obec Mariánská leží nedaleko Jáchymova. V létě láká k pěším výletům a cyklistice, v zimě k běžkování i lyžování. Tady se příroda nestává kulisou. Je součástí každého dne.</p>
-            <a class="text-link" href="#lokalita">Poznejte Mariánskou <span aria-hidden="true">↗</span></a>
+      <!-- PROJEKT -->
+      <section class="split section" id="projekt" aria-labelledby="intro-title">
+        <div class="container split__grid">
+          <figure class="geo-figure geo-figure--pill" data-reveal="mask">
+            <svg class="geo-lines" viewBox="0 0 440 620" aria-hidden="true">
+              <circle cx="150" cy="168" r="150" />
+              <line x1="48" y1="22" x2="440" y2="22" />
+              <line x1="48" y1="310" x2="440" y2="310" />
+              <line x1="48" y1="598" x2="440" y2="598" />
+              <line x1="240" y1="0" x2="240" y2="620" />
+              <line x1="386" y1="0" x2="386" y2="620" />
+              <circle cx="300" cy="470" r="150" />
+            </svg>
+            <img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/1aaaa-scaled.jpg" alt="Apartmánový dům v Mariánské" loading="lazy">
+          </figure>
+          <div class="split__copy">
+            <p class="eyebrow" data-reveal="fade-up">Projekt</p>
+            <h2 class="title" id="intro-title" data-reveal="fade-up">Hory jako<br>domov</h2>
+            <p class="body-text" data-reveal="fade-up">Apartmány Mariánská nabízejí pohodlné zázemí v srdci Krušných hor — 14 apartmánů od 27 do téměř 66 m² pro víkendy v přírodě, delší pobyty i vlastní investici. Malebná obec Mariánská leží nedaleko Jáchymova. V létě láká k pěším výletům a cyklistice, v zimě k běžkování i lyžování.</p>
+            <dl class="stats" data-reveal="stagger">
+              <div><dt>14</dt><dd>Apartmánů</dd></div>
+              <div><dt>2028</dt><dd>Dokončení</dd></div>
+              <div><dt>3</dt><dd>Podlaží</dd></div>
+              <div><dt>27–66</dt><dd>m² plochy</dd></div>
+            </dl>
+            <div class="button-stack" data-reveal="fade-up">
+              <a class="button button--accent" href="vyber-bytu.html"><span>Vybrat byt</span><svg class="button__arrow" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h14M9.5 .5 14 5l-4.5 4.5"/></svg></a>
+              <a class="button button--outline" href="#harmonogram"><span>Harmonogram</span><svg class="button__arrow" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h14M9.5 .5 14 5l-4.5 4.5"/></svg></a>
+            </div>
           </div>
         </div>
-        <div class="facts" aria-label="Základní informace o projektu">
-          <div class="fact"><strong>14</strong><span>apartmánů</span></div>
-          <div class="fact"><strong>1+kk <i>—</i> 3+kk</strong><span>promyšlené dispozice</span></div>
-          <div class="fact fact--wrap"><strong>od 27 do téměř 66 m²</strong><span>prostor podle vašich potřeb</span></div>
-          <div class="fact"><strong>Po celý rok</strong><span>hory za každého počasí</span></div>
+      </section>
+
+      <!-- BYTY -->
+      <section class="layouts section section--tight-top" id="apartmany" aria-labelledby="apartments-title">
+        <div class="container">
+          <div class="layouts__head">
+            <div>
+              <p class="eyebrow" data-reveal="fade-up">Byty</p>
+              <h2 class="title" id="apartments-title" data-reveal="fade-up">Prostor pro<br>váš odpočinek</h2>
+            </div>
+            <div class="layouts__aside" data-reveal="fade-up">
+              <p class="body-text body-text--small">Od útulného útočiště pro dva po prostorný apartmán pro celou rodinu. Každý apartmán má terasu nebo balkon, sklep a možnost parkování.</p>
+              <a class="link-arrow" href="vyber-bytu.html">Všechny byty <svg class="link-arrow__icon" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h14M9.5 .5 14 5l-4.5 4.5"/></svg></a>
+            </div>
+          </div>
+          <div class="layouts__grid" data-reveal="stagger">
+            <a class="layout-card" href="vyber-bytu.html">
+              <span class="layout-card__media layout-card__media--pill"><img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/1kk_n2-min.jpg" alt="Interiér apartmánu 1+kk" loading="lazy"></span>
+              <span class="layout-card__label"><span>1+kk</span></span>
+            </a>
+            <a class="layout-card" href="vyber-bytu.html">
+              <span class="layout-card__media layout-card__media--circle"><img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/2kk_n2-min.jpg" alt="Interiér apartmánu 2+kk" loading="lazy"></span>
+              <span class="layout-card__label"><span>2+kk</span></span>
+            </a>
+            <a class="layout-card" href="vyber-bytu.html">
+              <span class="layout-card__media layout-card__media--rect"><img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/3kk_n2-min.jpg" alt="Interiér apartmánu 3+kk" loading="lazy"></span>
+              <span class="layout-card__label"><span>3+kk</span></span>
+            </a>
+          </div>
+          <p class="disclaimer">Uvedené vizualizace jsou orientační a nemusí odpovídat skutečnosti.</p>
         </div>
-        <div class="timeline" aria-labelledby="timeline-title">
-          <p class="eyebrow" id="timeline-title">Harmonogram</p>
-          <ol class="timeline__list">
-            <li><span>01</span><strong>Zahájení stavby</strong><em>jaro 2027</em></li>
-            <li><span>02</span><strong>Dokončení stavby</strong><em>léto 2028</em></li>
-            <li><span>03</span><strong>Nastěhování</strong><em>podzim 2028</em></li>
+      </section>
+
+      <!-- LOKALITA -->
+      <section class="location" id="lokalita" aria-labelledby="location-title">
+        <div class="location__map" aria-hidden="true">
+          <svg class="location__lines" viewBox="0 0 920 630" preserveAspectRatio="xMidYMid slice">
+            <g class="location__contours">
+              <path d="M-20 120C90 80 180 150 290 110S500 40 610 90 820 60 940 100"/>
+              <path d="M-20 170C100 130 200 200 300 160S500 95 620 140 830 110 940 150"/>
+              <path d="M-20 225C110 185 210 250 320 215S520 150 630 195 840 165 940 205"/>
+              <path d="M-20 300C120 270 220 330 340 290S540 230 650 275 850 250 940 285"/>
+              <path d="M-20 370C130 340 240 395 360 360S560 300 670 345 860 320 940 355"/>
+              <path d="M-20 445C140 410 250 470 380 430S570 375 690 420 870 395 940 430"/>
+              <path d="M-20 520C150 490 270 545 400 505S590 455 700 495 880 470 940 505"/>
+              <path d="M-20 590C160 565 280 610 420 580S600 530 720 570 890 545 940 575"/>
+              <ellipse cx="660" cy="150" rx="70" ry="38"/>
+              <ellipse cx="660" cy="150" rx="38" ry="18"/>
+              <ellipse cx="250" cy="250" rx="90" ry="44"/>
+              <ellipse cx="250" cy="250" rx="50" ry="22"/>
+            </g>
+            <g class="location__roads">
+              <path d="M90 630C160 540 230 470 330 410S470 330 520 250 600 120 640 0"/>
+              <path d="M330 410C420 420 520 400 620 430S800 470 920 460"/>
+              <path d="M520 250C600 240 700 230 780 260S880 300 920 300"/>
+              <path d="M330 410C300 330 250 260 200 190S120 60 100 0"/>
+            </g>
+          </svg>
+          <span class="location__place" style="left: 22%; top: 30%">Boží Dar<small>7 km</small></span>
+          <span class="location__place" style="left: 52%; top: 20%">Oberwiesenthal<small>12 km</small></span>
+          <span class="location__place" style="left: 80%; top: 27%">Klínovec<small>10 km</small></span>
+          <span class="location__place" style="left: 88%; top: 58%">Jáchymov<small>6 km</small></span>
+          <span class="location__place" style="left: 30%; top: 84%">Karlovy Vary<small>20 km</small></span>
+          <span class="location__pin" data-reveal="scale"><img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/1aaaa-scaled.jpg" alt=""></span>
+          <span class="location__pin-label">Mariánská</span>
+        </div>
+        <div class="container location__inner">
+          <div class="location__copy">
+            <p class="eyebrow eyebrow--light" data-reveal="fade-up">Lokalita</p>
+            <h2 class="title title--light" id="location-title" data-reveal="fade-up">Krušné hory<br>za dveřmi</h2>
+            <p class="body-text body-text--light" data-reveal="fade-up">Jáchymov je 6 km, Boží Dar 7 km a vrchol Klínovce 10 km daleko. Vydejte se na horský hřeben, objevujte okolní stezky nebo si užijte den na lyžích — v Mariánské máte Krušné hory doslova za dveřmi.</p>
+            <a class="button button--outline-light" data-reveal="fade-up" href="https://www.google.com/maps/search/?api=1&query=M.+Majerov%C3%A9+15%2C+Mari%C3%A1nsk%C3%A1%2C+J%C3%A1chymov" target="_blank" rel="noreferrer">
+              <span>Najít cestu</span><svg class="button__arrow" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h14M9.5 .5 14 5l-4.5 4.5"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- STANDARDY -->
+      <section class="details section" id="standardy" aria-labelledby="details-title">
+        <div class="container details__grid">
+          <div class="details__copy">
+            <p class="eyebrow" data-reveal="fade-up">Standardy</p>
+            <h2 class="title" id="details-title" data-reveal="fade-up">Promyšleno<br>do detailu</h2>
+            <p class="body-text body-text--small" data-reveal="fade-up">Dřevo, cihla a velká okna do krajiny. Interiéry spojují horskou atmosféru s pohodlím moderního bydlení.</p>
+            <a class="button button--outline" data-reveal="fade-up" href="vyber-bytu.html"><span>Prohlédnout byty</span><svg class="button__arrow" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h14M9.5 .5 14 5l-4.5 4.5"/></svg></a>
+          </div>
+          <figure class="geo-figure geo-figure--arch" data-reveal="mask">
+            <svg class="geo-lines" viewBox="0 0 720 420" aria-hidden="true">
+              <circle cx="170" cy="160" r="160" />
+              <circle cx="470" cy="270" r="160" />
+              <line x1="0" y1="92" x2="720" y2="92" />
+              <line x1="0" y1="252" x2="720" y2="252" />
+              <line x1="0" y1="412" x2="720" y2="412" />
+              <line x1="345" y1="40" x2="345" y2="420" />
+            </svg>
+            <img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/3kk_n4-min.jpg" alt="Ložnice apartmánu 3+kk s cihlovou stěnou" loading="lazy">
+          </figure>
+        </div>
+        <div class="container">
+          <ul class="features" data-reveal="stagger">
+            <li><span class="features__img"><img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/2kk_n2-min.jpg" alt="" loading="lazy" style="object-position: 80% 50%"></span><span>Terasa u každého<br>apartmánu</span></li>
+            <li><span class="features__img"><img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/1aaaa-scaled.jpg" alt="" loading="lazy" style="object-position: 62% 82%"></span><span>Parkování<br>a vlastní sklep</span></li>
+            <li><span class="features__img"><img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/2kk_n3-min.jpg" alt="" loading="lazy" style="object-position: 65% 50%"></span><span>Moderní<br>koupelny</span></li>
+            <li><span class="features__img"><img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/1kk_n2-min.jpg" alt="" loading="lazy" style="object-position: 30% 40%"></span><span>Možnost správy<br>apartmánu</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- HARMONOGRAM -->
+      <section class="timeline-band section" id="harmonogram" aria-labelledby="timeline-title">
+        <div class="container timeline-band__grid">
+          <div>
+            <p class="eyebrow" data-reveal="fade-up">Harmonogram</p>
+            <h2 class="title" id="timeline-title" data-reveal="fade-up">Od stavby<br>k nastěhování</h2>
+            <p class="statement" data-reveal="fade-up">Krok za krokem k&nbsp;vašemu místu v&nbsp;horách.</p>
+          </div>
+          <ol class="timeline-band__steps" data-reveal="stagger">
+            <li><span class="timeline-band__label">Zahájení stavby</span><strong>Jaro</strong><em>2027</em><p>Začíná výstavba apartmánového domu.</p></li>
+            <li><span class="timeline-band__label">Dokončení stavby</span><strong>Léto</strong><em>2028</em><p>Dům je dokončený a připravený k předání.</p></li>
+            <li><span class="timeline-band__label">Nastěhování</span><strong>Podzim</strong><em>2028</em><p>Předání apartmánů jejich majitelům.</p></li>
           </ol>
         </div>
       </section>
 
-      <section class="apartments section-wrap" id="apartmany" aria-labelledby="apartments-title">
-        <div class="section-label"><span>02</span> Vaše místo v horách</div>
-        <div class="section-heading">
+      <!-- KE STAŽENÍ -->
+      <section class="downloads section" id="ke-stazeni" aria-labelledby="downloads-title">
+        <div class="container downloads__grid">
+          <figure class="geo-figure geo-figure--mini" data-reveal="mask">
+            <svg class="geo-lines" viewBox="0 0 300 300" aria-hidden="true">
+              <circle cx="150" cy="150" r="128" />
+              <line x1="0" y1="22" x2="300" y2="22" />
+              <line x1="0" y1="278" x2="300" y2="278" />
+              <line x1="150" y1="0" x2="150" y2="300" />
+            </svg>
+            <img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/2kk_n4-min.jpg" alt="Interiér apartmánu" loading="lazy">
+          </figure>
           <div>
-            <p class="eyebrow">Najděte svůj prostor</p>
-            <h2 id="apartments-title">Každý den<br><em>podle vás.</em></h2>
+            <p class="eyebrow" data-reveal="fade-up">Ke stažení</p>
+            <h2 class="title" id="downloads-title" data-reveal="fade-up">Dokumenty<br>k projektu</h2>
           </div>
-          <div class="section-heading__aside">
-            <p>Od útulného útočiště pro dva po prostorný apartmán pro celou rodinu. Vyberte si dispozici, která vám sedne.</p>
-            <a class="text-link" href="vyber-bytu.html">Aktuální nabídka a ceník <span aria-hidden="true">↘</span></a>
-          </div>
-        </div>
-        <div class="apartment-grid">
-          <a class="apartment-card apartment-card--large" href="vyber-bytu.html">
-            <img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/1kk_n1-min-scaled.jpg" alt="Interiér apartmánu 1+kk" loading="lazy">
-            <span class="apartment-card__overlay"></span>
-            <span class="apartment-card__meta"><span>01 / 03</span><span>27,1–32,4 m²</span></span>
-            <span class="apartment-card__title"><span>1+kk</span><span class="apartment-card__arrow" aria-hidden="true">↗</span></span>
-          </a>
-          <a class="apartment-card" href="vyber-bytu.html">
-            <img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/2kk_n1-min-scaled.jpg" alt="Interiér apartmánu 2+kk" loading="lazy">
-            <span class="apartment-card__overlay"></span>
-            <span class="apartment-card__meta"><span>02 / 03</span><span>39,5–58,6 m²</span></span>
-            <span class="apartment-card__title"><span>2+kk</span><span class="apartment-card__arrow" aria-hidden="true">↗</span></span>
-          </a>
-          <a class="apartment-card" href="vyber-bytu.html">
-            <img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/3kk_n1-min-scaled.jpg" alt="Interiér apartmánu 3+kk" loading="lazy">
-            <span class="apartment-card__overlay"></span>
-            <span class="apartment-card__meta"><span>03 / 03</span><span>66,2 m²</span></span>
-            <span class="apartment-card__title"><span>3+kk</span><span class="apartment-card__arrow" aria-hidden="true">↗</span></span>
-          </a>
-        </div>
-        <p class="disclaimer">Uvedené návrhy vizualizací jsou orientační a nemusí odpovídat skutečnosti.</p>
-      </section>
-
-      <section class="picker-cta section-wrap" id="vyber-bytu" aria-labelledby="picker-cta-title">
-        <div class="section-label"><span>03</span> Výběr bytu</div>
-        <div class="picker-cta__inner">
-          <div>
-            <p class="eyebrow">14 apartmánů · 3 podlaží</p>
-            <h2 id="picker-cta-title">Najděte<br><em>svůj apartmán.</em></h2>
-          </div>
-          <div class="picker-cta__aside">
-            <p>Vyberte podlaží přímo na fotce domu, prohlédněte si půdorys a u každého apartmánu najdete plochu, cenu i dostupnost.</p>
-            <a class="button button--dark" href="vyber-bytu.html">
-              <span>Přejít na výběr bytu</span><span class="button__arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="location" id="lokalita" aria-labelledby="location-title">
-        <div class="location__image-wrap">
-          <img src="https://apartmany-marianska.cz/wp-content/uploads/2024/03/1aaaa-scaled.jpg" alt="Apartmánový dům obklopený lesy Krušných hor" loading="lazy">
-          <span class="location__image-note">Krušné hory <span>·</span> Mariánská</span>
-        </div>
-        <div class="location__copy">
-          <div class="section-label section-label--light"><span>04</span> Lokalita</div>
-          <p class="eyebrow">Kousek od všeho. Blízko klidu.</p>
-          <h2 id="location-title">Příroda<br><em>na dosah.</em></h2>
-          <p>Vydejte se na horský hřeben, objevujte okolní stezky nebo si užijte den na lyžích. V Mariánské máte Krušné hory doslova za dveřmi — ať přijedete v létě, nebo v zimě.</p>
-          <a class="button button--light" href="https://www.google.com/maps/search/?api=1&query=M.+Majerov%C3%A9+15%2C+Mari%C3%A1nsk%C3%A1%2C+J%C3%A1chymov" target="_blank" rel="noreferrer">
-            <span>Najít cestu</span><span class="button__arrow" aria-hidden="true">↗</span>
-          </a>
-          <div class="location__address">M. Majerové 15<br>Mariánská, 363 01 Jáchymov</div>
-        </div>
-      </section>
-
-      <section class="benefits section-wrap" aria-labelledby="benefits-title">
-        <div class="section-label"><span>05</span> Promyšlené detaily</div>
-        <div class="benefits__grid">
-          <div>
-            <p class="eyebrow">Pohodlí, které patří k místu</p>
-            <h2 id="benefits-title">Všechno<br><em>má své místo.</em></h2>
-          </div>
-          <div class="benefits__list">
-            <article><span>01</span><div><h3>Terasa u každého apartmánu</h3><p>Ranní káva, večerní klid a výhled do okolní krajiny.</p></div></article>
-            <article><span>02</span><div><h3>Parkování a vlastní sklep</h3><p>Praktické zázemí pro pohodlný pobyt i sportovní vybavení.</p></div></article>
-            <article><span>03</span><div><h3>Možnost správy apartmánu</h3><p>Služby úklidu a správy pro vás i vaše hosty.</p></div></article>
-            <article><span>04</span><div><h3>Příroda v každém ročním období</h3><p>Pěší výlety, cyklotrasy, běžky i blízká lyžařská střediska.</p></div></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="downloads section-wrap" id="ke-stazeni" aria-labelledby="downloads-title">
-        <div class="section-label"><span>06</span> Ke stažení</div>
-        <div class="benefits__grid">
-          <div>
-            <p class="eyebrow">Dokumenty k projektu</p>
-            <h2 id="downloads-title">Vše důležité<br><em>na jednom místě.</em></h2>
-          </div>
-          <div>
+          <div data-reveal="fade-up">
             <!-- Dokumenty přidávejte jako položky seznamu:
             <li><a href="dokumenty/nazev.pdf" download><span>Název dokumentu</span><small>PDF</small><i aria-hidden="true">↓</i></a></li>
-            a odstraňte řádek downloads__empty. -->
-            <ul class="downloads__list">
-            </ul>
-            <p class="downloads__empty">Dokumenty ke stažení právě připravujeme. Do té doby vám je rádi zašleme na vyžádání.</p>
+            a odstraňte odstavec downloads__empty. -->
+            <ul class="downloads__list"></ul>
+            <p class="downloads__empty">Dokumenty k projektu právě připravujeme ke stažení. Do té doby vám je rádi zašleme e-mailem.</p>
+            <a class="button button--outline" href="mailto:marketa.francova@bcas.cz?subject=%C5%BD%C3%A1dost%20o%20dokumenty%20%E2%80%93%20Apartm%C3%A1ny%20Mari%C3%A1nsk%C3%A1"><span>Vyžádat dokumenty</span><svg class="button__arrow" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h14M9.5 .5 14 5l-4.5 4.5"/></svg></a>
           </div>
         </div>
       </section>
 
-      <section class="contact" id="kontakt" aria-labelledby="contact-title">
-        <div class="contact__inner">
-          <div>
-            <div class="section-label section-label--light"><span>07</span> Kontakt</div>
-            <p class="eyebrow">Rádi vám řekneme víc</p>
-            <h2 id="contact-title">Začněte svůj<br><em>příběh v horách.</em></h2>
+      <!-- KONTAKT -->
+      <section class="contact section" id="kontakt" aria-labelledby="contact-title">
+        <div class="container contact__grid">
+          <div class="contact__info">
+            <p class="eyebrow" data-reveal="fade-up">Kontakt</p>
+            <h2 class="title" id="contact-title" data-reveal="fade-up">Začněte svůj<br>příběh v horách</h2>
+            <p class="body-text body-text--small" data-reveal="fade-up">Rádi vám projekt představíme, zodpovíme vaše dotazy a pomůžeme s financováním i následnou správou apartmánu.</p>
+            <div class="contact__columns" data-reveal="stagger">
+              <div>
+                <p class="eyebrow">Realitní specialista</p>
+                <p class="contact__name">Ing. Markéta Francová</p>
+                <a href="tel:+420736503190">+420 736 503 190</a>
+                <a href="mailto:marketa.francova@bcas.cz">marketa.francova@bcas.cz</a>
+                <span class="contact__muted">Po–Pá · 09:00–17:00</span>
+              </div>
+              <div>
+                <p class="eyebrow">Adresa</p>
+                <img class="contact__logo" src="https://apartmany-marianska.cz/wp-content/uploads/2026/05/BP-Logo.png" alt="Broker Point Premium" loading="lazy" width="92" height="74">
+                <address>Broker Point Premium</address>
+                <p class="eyebrow contact__eyebrow-gap">Adresa projektu</p>
+                <address>M. Majerové 15<br>Mariánská, 363 01 Jáchymov</address>
+              </div>
+            </div>
           </div>
-          <div class="contact__details">
-            <p>Ozvěte se nám a zjistěte víc o dostupných apartmánech, financování i možnostech správy.</p>
-            <a class="contact__phone" href="tel:+420736503190">+420 736 503 190</a>
-            <a class="contact__email" href="mailto:marketa.francova@bcas.cz">marketa.francova@bcas.cz</a>
-            <span class="contact__hours">Po–Pá · 09:00–17:00</span>
-            <address class="contact__address">Broker Point Premium</address>
-            <a class="button button--light" href="vyber-bytu.html">
-              <span>Prohlédnout nabídku</span><span class="button__arrow" aria-hidden="true">↗</span>
-            </a>
+          <div class="contact__form-wrap" data-reveal="fade-up">
+            <svg class="geo-lines contact__lines" viewBox="0 0 700 520" aria-hidden="true">
+              <circle cx="190" cy="230" r="160" />
+              <circle cx="520" cy="230" r="160" />
+              <line x1="0" y1="70" x2="700" y2="70" />
+              <line x1="0" y1="230" x2="700" y2="230" />
+              <line x1="30" y1="0" x2="30" y2="500" />
+              <line x1="670" y1="0" x2="670" y2="500" />
+            </svg>
+            <form class="contact-form" id="contact-form">
+              <p class="eyebrow">Mám zájem</p>
+              <p class="contact-form__intro">Máte zájem o apartmán v Mariánské? Zanechte nám kontakt a ozveme se vám.</p>
+              <label><span>Jméno a příjmení*</span><input name="name" required autocomplete="name"></label>
+              <label><span>Telefon*</span><input name="phone" type="tel" required autocomplete="tel"></label>
+              <label><span>E-mail*</span><input name="email" type="email" required autocomplete="email"></label>
+              <label><span>Zpráva</span><textarea name="message" rows="3"></textarea></label>
+              <label class="contact-form__consent"><input type="checkbox" required><span>Souhlasím se zpracováním osobních údajů pro účely kontaktování.</span></label>
+              <button class="button button--accent" type="submit"><span>Odeslat poptávku</span><svg class="button__arrow" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h14M9.5 .5 14 5l-4.5 4.5"/></svg></button>
+            </form>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand brand--footer" href="#top" aria-label="Apartmány Mariánská — zpět nahoru">
-        <span class="brand__eyebrow">APARTMÁNY</span>
-        <span class="brand__name">MARIÁNSKÁ<span class="brand__period">.</span></span>
-      </a>
-      <p>M. Majerové 15 · Mariánská, Jáchymov</p>
-      <a href="https://apartmany-marianska.cz/wp-content/uploads/2023/02/zasady_centralpointkladno.cz_.pdf" target="_blank" rel="noreferrer">Ochrana osobních údajů</a>
-      <span class="site-footer__copyright">© <span id="current-year"></span> Apartmány Mariánská</span>
+      <div class="container site-footer__inner">
+        <a class="brand brand--footer" href="#top" aria-label="Apartmány Mariánská — zpět nahoru">
+          <span class="brand__name">MARIÁNSKÁ</span>
+          <span class="brand__eyebrow">APARTMÁNY</span>
+        </a>
+        <p class="site-footer__note">Vizualizace jsou orientační. Ceny a dostupnost apartmánů vycházejí z aktuálního ceníku.<br>M. Majerové 15 · Mariánská, 363 01 Jáchymov</p>
+        <a href="https://apartmany-marianska.cz/wp-content/uploads/2023/02/zasady_centralpointkladno.cz_.pdf" target="_blank" rel="noreferrer">Ochrana osobních údajů</a>
+        <span class="site-footer__copyright">© <span id="current-year"></span> Apartmány Mariánská</span>
+      </div>
     </footer>
+
+    <a class="to-top" href="#top" aria-label="Zpět nahoru">
+      <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M1 13L12 2l11 11"/></svg>
+    </a>
   </body>
 </html>
