@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#26302b">
+    <meta name="description" content="Vyberte si apartmán v projektu Apartmány Mariánská. Interaktivní výběr podle podlaží s plochami, cenami a dostupností všech 14 apartmánů.">
+    <title>Výběr bytu — Apartmány Mariánská</title>
+    <link rel="preconnect" href="https://apartmany-marianska.cz">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="picker.css">
+    <script src="data.js" defer></script>
+    <script src="picker.js" defer></script>
+  </head>
+  <body class="page-picker">
+    <header class="site-header site-header--solid" id="top">
+      <a class="brand" href="index.html" aria-label="Apartmány Mariánská — úvod">
+        <span class="brand__eyebrow">APARTMÁNY</span>
+        <span class="brand__name">MARIÁNSKÁ<span class="brand__period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="navigation" id="primary-navigation" aria-label="Hlavní navigace">
+        <a href="index.html#projekt">Projekt</a>
+        <a href="index.html#apartmany">Apartmány</a>
+        <a href="vyber-bytu.html" aria-current="page">Výběr bytu</a>
+        <a href="index.html#lokalita">Lokalita</a>
+        <a href="index.html#ke-stazeni">Ke stažení</a>
+        <a class="navigation__contact" href="index.html#kontakt">Kontakt <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="picker-page section-wrap" id="picker-top">
+      <div class="picker-page__heading">
+        <div>
+          <div class="section-label"><span>03</span> Výběr apartmánu</div>
+          <h1>Vyberte si<br><em>své místo.</em></h1>
+          <p class="picker-page__subtitle" id="picker-subtitle" aria-live="polite"></p>
+        </div>
+        <button class="picker-back" type="button" id="picker-back" hidden>
+          <span aria-hidden="true">←</span> Zpět na budovu
+        </button>
+      </div>
+
+      <div class="picker-floors" id="picker-floor-buttons" aria-label="Výběr podlaží"></div>
+
+      <div class="picker-stage" id="picker-stage"></div>
+
+      <section class="picker-detail" id="picker-detail" aria-labelledby="detail-title" hidden>
+        <div class="picker-detail__info">
+          <p class="eyebrow">Informace o apartmánu</p>
+          <span class="picker-detail__status" id="detail-status"></span>
+          <h2 id="detail-title"></h2>
+          <dl class="picker-detail__specs" id="detail-specs"></dl>
+          <div class="picker-detail__price">
+            <span>Cena včetně DPH</span>
+            <strong id="detail-price"></strong>
+          </div>
+          <div class="picker-detail__actions">
+            <a class="button button--dark" id="detail-inquiry" href="mailto:marketa.francova@bcas.cz">
+              <span>Nezávazně poptat</span><span class="button__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="unit-plan-link" id="detail-plan" href="" target="_blank" rel="noreferrer" hidden>Půdorys apartmánu <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="picker-detail__phone" href="tel:+420736503190">Nebo zavolejte +420 736 503 190</a>
+        </div>
+        <figure class="picker-detail__media">
+          <img id="detail-media" src="" alt="" loading="lazy">
+          <figcaption id="detail-media-caption"></figcaption>
+        </figure>
+      </section>
+
+      <section class="picker-table" aria-labelledby="picker-table-title">
+        <div class="picker-table__heading">
+          <p class="eyebrow">Přehled</p>
+          <h2 id="picker-table-title">Všechny apartmány</h2>
+        </div>
+        <div class="picker-table__scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Byt</th>
+                <th scope="col">Podlaží</th>
+                <th scope="col">Dispozice</th>
+                <th scope="col">Plocha</th>
+                <th scope="col">Terasa / balkon</th>
+                <th scope="col">Předzahrádka</th>
+                <th scope="col">Cena s DPH</th>
+                <th scope="col">Stav</th>
+              </tr>
+            </thead>
+            <tbody id="picker-table-body"></tbody>
+          </table>
+        </div>
+        <p class="disclaimer">Plochy, ceny a dostupnost vycházejí z aktuálního ceníku. Před poptávkou je prosím ověřte u prodejce. Vizualizace jsou orientační.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand--footer" href="index.html" aria-label="Apartmány Mariánská — úvod">
+        <span class="brand__eyebrow">APARTMÁNY</span>
+        <span class="brand__name">MARIÁNSKÁ<span class="brand__period">.</span></span>
+      </a>
+      <p>M. Majerové 15 · Mariánská, Jáchymov</p>
+      <a href="https://apartmany-marianska.cz/wp-content/uploads/2023/02/zasady_centralpointkladno.cz_.pdf" target="_blank" rel="noreferrer">Ochrana osobních údajů</a>
+      <span class="site-footer__copyright">© <span id="current-year"></span> Apartmány Mariánská</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Stránka Výběr bytu (vyber-bytu.html) — doplňuje styles.css
+   ========================================================================== */
+
+.site-header--solid { position: relative; background: #39443d; }
+
+.picker-page { padding-top: 72px; }
+
+.picker-page__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.picker-page__heading .section-label { margin-bottom: 34px; }
+
+.picker-page h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(44px, 6vw, 82px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .99;
+}
+
+.picker-page h1 em { color: var(--accent); font-weight: 400; }
+
+.picker-page__subtitle { min-height: 1.5em; margin: 20px 0 0; color: var(--muted); font-size: 13px; }
+
+.picker-back {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  font: 600 10px var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.picker-back:hover { background: transparent; color: var(--ink); }
+
+.picker-back[hidden] { display: none; }
+
+/* --- Tlačítka pater --- */
+
+.picker-floors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+}
+
+.picker-floors button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.picker-floors button + button { border-left: 1px solid var(--line); }
+
+.picker-floors button strong { font-family: var(--serif); font-size: 19px; font-weight: 400; }
+
+.picker-floors button span { color: var(--muted); font-size: 10px; }
+
+.picker-floors button:hover { background: #efeee9; }
+
+.picker-floors button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+
+.picker-floors button[aria-pressed="true"] span { color: rgba(255,255,255,.7); }
+
+/* --- Obrázek budovy / půdorysu s klikacími polygony --- */
+
+.picker-stage { overflow: hidden; background: #e4e1d9; }
+
+.picker-view.is-entering-right { animation: picker-in-right .45s ease both; }
+
+.picker-view.is-entering-left { animation: picker-in-left .45s ease both; }
+
+@keyframes picker-in-right { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+
+@keyframes picker-in-left { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+
+.image-map { position: relative; }
+
+.image-map__image { display: block; width: 100%; height: auto; }
+
+.image-map__overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.image-map__area polygon {
+  fill: rgba(156, 112, 88, .16);
+  stroke: var(--accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  outline: none;
+  transition: fill .2s ease;
+}
+
+.image-map__area:hover polygon,
+.image-map__area polygon:focus-visible { fill: rgba(156, 112, 88, .45); }
+
+.image-map__area.is-selected polygon { fill: rgba(38, 48, 43, .45); stroke: var(--ink); }
+
+.image-map__tooltip { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+
+.image-map__area:hover .image-map__tooltip,
+.image-map__area:focus-within .image-map__tooltip { opacity: 1; }
+
+.image-map__tooltip rect { fill: var(--white); stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+.image-map__tooltip text { fill: var(--muted); font-family: var(--sans); text-anchor: middle; dominant-baseline: middle; }
+
+.image-map__tooltip .image-map__tooltip-title { fill: var(--ink); font-family: var(--serif); }
+
+/* --- Byty v patře (dokud není obrázek půdorysu) --- */
+
+.floor-units {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  padding: clamp(14px, 3vw, 32px);
+}
+
+.floor-unit {
+  display: grid;
+  gap: 8px;
+  min-height: 150px;
+  align-content: start;
+  padding: 18px;
+  border: 1px solid transparent;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+
+.floor-unit:hover { border-color: var(--ink); }
+
+.floor-unit.is-selected { background: var(--ink); color: var(--white); }
+
+.floor-unit__id { color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .12em; }
+
+.floor-unit__layout { font-family: var(--serif); font-size: 26px; }
+
+.floor-unit__meta { font-size: 11px; }
+
+.floor-unit__meta i { padding: 0 3px; color: var(--accent); font-style: normal; }
+
+.floor-unit__status, .picker-table__status, .picker-detail__status {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.floor-unit__status::before, .picker-table__status::before, .picker-detail__status::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64836a;
+  content: "";
+}
+
+.floor-unit__status.is-reserved::before,
+.picker-table__status.is-reserved::before,
+.picker-detail__status.is-reserved::before { background: var(--accent); }
+
+/* --- Detail bytu --- */
+
+.picker-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  margin-top: 34px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  animation: picker-in-right .35s ease both;
+}
+
+.picker-detail[hidden] { display: none; }
+
+.picker-detail__info { padding: clamp(24px, 3.4vw, 44px); }
+
+.picker-detail__info .eyebrow { margin-bottom: 16px; }
+
+.picker-detail h2 { margin: 12px 0 22px; font-family: var(--serif); font-size: clamp(30px, 3.4vw, 42px); font-weight: 400; }
+
+.picker-detail__specs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin: 0; border-top: 1px solid var(--line); }
+
+.picker-detail__specs > div { display: grid; gap: 4px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+
+.picker-detail__specs dt { color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+
+.picker-detail__specs dd { margin: 0; font-size: 15px; }
+
+.picker-detail__price { display: grid; gap: 5px; padding: 22px 0; }
+
+.picker-detail__price span { color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+
+.picker-detail__price strong { font-family: var(--serif); font-size: 30px; font-weight: 400; }
+
+.picker-detail__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
+
+.picker-detail__actions .unit-plan-link { margin-bottom: 0; }
+
+.picker-detail__phone { display: block; width: fit-content; margin-top: 16px; color: var(--muted); font-size: 10px; text-decoration: none; }
+
+.picker-detail__media { position: relative; min-height: 360px; margin: 0; background: #ddd9d0; }
+
+.picker-detail__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.picker-detail__media figcaption {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  padding: 7px 10px;
+  background: rgba(32,41,35,.75);
+  color: var(--white);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+/* --- Tabulka všech bytů --- */
+
+.picker-table { margin-top: 110px; }
+
+.picker-table__heading { margin-bottom: 26px; }
+
+.picker-table__heading .eyebrow { margin-bottom: 10px; }
+
+.picker-table h2 { margin: 0; font-family: var(--serif); font-size: clamp(30px, 3.4vw, 44px); font-weight: 400; }
+
+.picker-table__scroll { overflow-x: auto; }
+
+.picker-table table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 12px; }
+
+.picker-table th, .picker-table td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+
+.picker-table thead th { color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+.picker-table tbody th { color: var(--accent); font-weight: 600; }
+
+.picker-table tbody tr { cursor: pointer; transition: background .15s ease; }
+
+.picker-table tbody tr:hover { background: #efeee9; }
+
+.picker-table tbody tr.is-selected { background: var(--ink); color: var(--white); }
+
+.picker-table tbody tr.is-selected th { color: #d0aa8c; }
+
+.picker-table__price { font-weight: 600; }
+
+@media (max-width: 800px) {
+  .picker-page { padding-top: 48px; }
+  .picker-page__heading { flex-direction: column; align-items: stretch; }
+  .picker-back { justify-content: center; }
+  .picker-floors { grid-template-columns: 1fr; }
+  .picker-floors button + button { border-top: 1px solid var(--line); border-left: 0; }
+  .picker-detail { grid-template-columns: 1fr; }
+  .picker-detail__media { min-height: 240px; order: -1; }
+  .picker-detail__specs { grid-template-columns: 1fr; }
+  .picker-table { margin-top: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picker-view.is-entering-right, .picker-view.is-entering-left, .picker-detail { animation: none; }
+}

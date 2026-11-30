@@ -1,0 +1,357 @@
+/* ==========================================================================
+   VÝBĚR BYTU — konfigurace souřadnic
+   --------------------------------------------------------------------------
+   Souřadnice se zadávají v pixelech VŮČI PŮVODNÍMU OBRÁZKU (ne vůči obrazovce).
+   Formát polygonu: "x,y x,y x,y ..." — body v pořadí po obvodu.
+   Dokud je polygon prázdný (""), na obrázku se nekreslí a patro / byt
+   se vybírá tlačítky pod obrázkem.
+   ========================================================================== */
+
+const PICKER_CONFIG = {
+  // Fotka / vizualizace budovy, na které se klikají patra
+  buildingImage: "https://apartmany-marianska.cz/wp-content/uploads/2024/03/1aaaa-scaled.jpg",
+
+  floors: [
+    { id: "3NP - podkroví", short: "3. NP", polygon: "" },
+    { id: "2NP", short: "2. NP", polygon: "" },
+    { id: "1NP", short: "1. NP", polygon: "" }
+  ],
+
+  // Půdorysy pater: obrázek + polygon pro každý byt (v pixelech půdorysu)
+  floorPlans: {
+    "1NP": { image: "", units: { A1: "", A2: "", A3: "", A4: "" } },
+    "2NP": { image: "", units: { A5: "", A6: "", A7: "", A8: "" } },
+    "3NP - podkroví": { image: "", units: { A9: "", A10: "", A11: "", A12: "", A13: "", A14: "" } }
+  },
+
+  // Půdorysy jednotlivých bytů (obrázek nebo PDF) — klíč = označení bytu
+  unitPlans: {}
+};
+
+/* ========================================================================== */
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const CONTACT_EMAIL = "marketa.francova@bcas.cz";
+
+const stage = document.querySelector("#picker-stage");
+const subtitle = document.querySelector("#picker-subtitle");
+const backButton = document.querySelector("#picker-back");
+const floorButtons = document.querySelector("#picker-floor-buttons");
+const detail = document.querySelector("#picker-detail");
+const tableBody = document.querySelector("#picker-table-body");
+
+let selectedFloor = null;
+let selectedUnit = null;
+
+const unitsOnFloor = (floorId) => apartments.filter((apartment) => apartment.floor === floorId);
+const freeCount = (floorId) => unitsOnFloor(floorId).filter((apartment) => apartment.available).length;
+
+function freeLabel(count) {
+  if (count === 1) return "1 volný byt";
+  if (count >= 2 && count <= 4) return `${count} volné byty`;
+  return `${count} volných bytů`;
+}
+
+/* --- Menu a rok v patičce (sdílené s hlavní stránkou) --- */
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#primary-navigation");
+
+menuToggle.addEventListener("click", () => {
+  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+  navigation.classList.toggle("is-open", !isExpanded);
+});
+
+document.querySelector("#current-year").textContent = new Date().getFullYear();
+
+/* --- Pomocné funkce pro obrázek s SVG vrstvou --- */
+
+// Vytvoří obrázek a nad něj SVG, jehož viewBox odpovídá pixelům obrázku.
+function createImageMap(src, alt, onReady) {
+  const wrap = document.createElement("div");
+  wrap.className = "image-map";
+
+  const img = document.createElement("img");
+  img.alt = alt;
+  img.className = "image-map__image";
+
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", "image-map__overlay");
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+  img.addEventListener("load", () => {
+    svg.setAttribute("viewBox", `0 0 ${img.naturalWidth} ${img.naturalHeight}`);
+    onReady(svg, img);
+  });
+
+  img.src = src;
+  wrap.append(img, svg);
+  return wrap;
+}
+
+function createPolygon(points, label, onSelect) {
+  const polygon = document.createElementNS(SVG_NS, "polygon");
+  polygon.setAttribute("points", points.trim());
+  polygon.setAttribute("tabindex", "0");
+  polygon.setAttribute("role", "button");
+  polygon.setAttribute("aria-label", label);
+  polygon.addEventListener("click", onSelect);
+  polygon.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelect();
+    }
+  });
+  return polygon;
+}
+
+// Štítek, který se ukáže při najetí myší na polygon (vpravo od jeho středu)
+function createTooltip(svg, polygon, title, text, scale) {
+  const box = polygon.getBBox();
+  const width = 170 * scale;
+  const height = 58 * scale;
+  const x = Math.min(box.x + box.width * 0.62, svg.viewBox.baseVal.width - width - 8);
+  const y = box.y + box.height / 2 - height / 2;
+
+  const group = document.createElementNS(SVG_NS, "g");
+  group.setAttribute("class", "image-map__tooltip");
+
+  const rect = document.createElementNS(SVG_NS, "rect");
+  Object.entries({ x, y, width, height, rx: 4 * scale }).forEach(([key, value]) => rect.setAttribute(key, value));
+
+  const titleText = document.createElementNS(SVG_NS, "text");
+  titleText.setAttribute("x", x + width / 2);
+  titleText.setAttribute("y", y + height * 0.4);
+  titleText.setAttribute("font-size", 22 * scale);
+  titleText.setAttribute("class", "image-map__tooltip-title");
+  titleText.textContent = title;
+
+  const subText = document.createElementNS(SVG_NS, "text");
+  subText.setAttribute("x", x + width / 2);
+  subText.setAttribute("y", y + height * 0.76);
+  subText.setAttribute("font-size", 15 * scale);
+  subText.textContent = text;
+
+  group.append(rect, titleText, subText);
+  return group;
+}
+
+/* --- Pohled: budova --- */
+
+function renderBuilding() {
+  const view = document.createElement("div");
+  view.className = "picker-view";
+
+  const map = createImageMap(PICKER_CONFIG.buildingImage, "Apartmánový dům Mariánská", (svg) => {
+    const scale = svg.viewBox.baseVal.width / 1600;
+    PICKER_CONFIG.floors.forEach((floor) => {
+      if (!floor.polygon.trim()) return;
+      const group = document.createElementNS(SVG_NS, "g");
+      group.setAttribute("class", "image-map__area");
+      const polygon = createPolygon(floor.polygon, `${floor.short} — ${freeLabel(freeCount(floor.id))}`, () => selectFloor(floor.id));
+      group.append(polygon);
+      svg.append(group);
+      group.append(createTooltip(svg, polygon, floor.short, freeLabel(freeCount(floor.id)), scale));
+    });
+  });
+
+  view.append(map);
+  return view;
+}
+
+/* --- Pohled: patro --- */
+
+function renderFloor(floorId) {
+  const view = document.createElement("div");
+  view.className = "picker-view";
+  const plan = PICKER_CONFIG.floorPlans[floorId];
+
+  if (plan && plan.image) {
+    const map = createImageMap(plan.image, `Půdorys ${floorLabels[floorId]}`, (svg) => {
+      const scale = svg.viewBox.baseVal.width / 1600;
+      Object.entries(plan.units).forEach(([unitId, points]) => {
+        if (!points.trim()) return;
+        const apartment = apartments.find((item) => item.id === unitId);
+        const group = document.createElementNS(SVG_NS, "g");
+        group.setAttribute("class", "image-map__area image-map__area--unit");
+        group.dataset.unitId = unitId;
+        const polygon = createPolygon(points, `Apartmán ${unitId}`, () => selectUnit(unitId));
+        group.append(polygon);
+        svg.append(group);
+        group.append(createTooltip(svg, polygon, unitId, apartment ? `${apartment.layout} · ${formatArea(apartment.area)}` : "", scale));
+      });
+      syncSelectedUnit();
+    });
+    view.append(map);
+  } else {
+    // Náhradní zobrazení, dokud není půdorys patra
+    const grid = document.createElement("div");
+    grid.className = "floor-units";
+    unitsOnFloor(floorId).forEach((apartment) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "floor-unit";
+      button.dataset.unitId = apartment.id;
+      button.innerHTML = `
+        <span class="floor-unit__id">${apartment.id}</span>
+        <span class="floor-unit__layout">${apartment.layoutLabel}</span>
+        <span class="floor-unit__meta">${formatArea(apartment.area)} <i>·</i> ${formatPrice(apartment.price)}</span>
+        <span class="floor-unit__status${apartment.available ? "" : " is-reserved"}">${apartment.available ? "Volný" : "Rezervovaný"}</span>`;
+      button.addEventListener("click", () => selectUnit(apartment.id));
+      grid.append(button);
+    });
+    view.append(grid);
+  }
+
+  return view;
+}
+
+/* --- Přepínání pohledů --- */
+
+function showView(view, direction) {
+  view.classList.add(direction === "left" ? "is-entering-left" : "is-entering-right");
+  stage.replaceChildren(view);
+}
+
+function selectFloor(floorId, unitId) {
+  const changed = selectedFloor !== floorId;
+  selectedFloor = floorId;
+  selectedUnit = unitId || unitsOnFloor(floorId)[0]?.id || null;
+  if (changed) showView(renderFloor(floorId), "right");
+  updateChrome();
+  syncSelectedUnit();
+  renderDetail();
+}
+
+function backToBuilding() {
+  selectedFloor = null;
+  selectedUnit = null;
+  showView(renderBuilding(), "left");
+  updateChrome();
+  renderDetail();
+}
+
+function selectUnit(unitId) {
+  selectedUnit = unitId;
+  syncSelectedUnit();
+  renderDetail();
+  detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function syncSelectedUnit() {
+  stage.querySelectorAll("[data-unit-id]").forEach((element) => {
+    const isSelected = element.dataset.unitId === selectedUnit;
+    element.classList.toggle("is-selected", isSelected);
+    if (element.tagName === "BUTTON") element.setAttribute("aria-pressed", String(isSelected));
+  });
+  tableBody.querySelectorAll("tr").forEach((row) => row.classList.toggle("is-selected", row.dataset.unitId === selectedUnit));
+}
+
+function updateChrome() {
+  backButton.hidden = !selectedFloor;
+  subtitle.textContent = selectedFloor
+    ? `${floorLabels[selectedFloor]} — klikněte na apartmán.`
+    : "Klikněte na patro budovy nebo vyberte apartmán v tabulce níže.";
+  floorButtons.querySelectorAll("button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.floor === selectedFloor));
+  });
+}
+
+/* --- Detail bytu --- */
+
+function renderDetail() {
+  const apartment = apartments.find((item) => item.id === selectedUnit);
+  detail.hidden = !apartment;
+  if (!apartment) return;
+
+  const subject = encodeURIComponent(`Nezávazný dotaz – apartmán ${apartment.id}`);
+  const body = encodeURIComponent(`Dobrý den,\n\nmám zájem o více informací k apartmánu ${apartment.id} (${apartment.layoutLabel}, ${formatArea(apartment.area)}), ${floorLabels[apartment.floor]}.\n\nProsím o potvrzení aktuální ceny a dostupnosti.\n\nDěkuji.`);
+  const planSrc = PICKER_CONFIG.unitPlans[apartment.id];
+
+  const specs = [
+    ["Podlahová plocha", formatArea(apartment.area)],
+    ["Podlaží", floorLabels[apartment.floor]],
+    ["Dispozice", apartment.layoutLabel],
+    ["Terasa / balkon", apartment.terrace === null ? "—" : formatArea(apartment.terrace)],
+    ["Předzahrádka", apartment.garden === null ? "—" : formatArea(apartment.garden)],
+    ["Sklep", formatArea(apartment.cellar)]
+  ];
+
+  document.querySelector("#detail-status").textContent = apartment.available ? "Volný" : "Rezervovaný";
+  document.querySelector("#detail-status").classList.toggle("is-reserved", !apartment.available);
+  document.querySelector("#detail-title").textContent = `Apartmán ${apartment.id}`;
+  document.querySelector("#detail-price").textContent = formatPrice(apartment.price);
+  document.querySelector("#detail-specs").innerHTML = specs
+    .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`)
+    .join("");
+  document.querySelector("#detail-inquiry").href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+
+  const media = document.querySelector("#detail-media");
+  const caption = document.querySelector("#detail-media-caption");
+  if (planSrc && !planSrc.toLowerCase().endsWith(".pdf")) {
+    media.src = planSrc;
+    media.alt = `Půdorys apartmánu ${apartment.id}`;
+    caption.textContent = `Půdorys apartmánu ${apartment.id}`;
+  } else {
+    media.src = apartmentPhotos[apartment.layout];
+    media.alt = `Orientační vizualizace interiéru, dispozice ${apartment.layout}`;
+    caption.textContent = `Orientační vizualizace · ${apartment.layout}`;
+  }
+
+  const planLink = document.querySelector("#detail-plan");
+  planLink.hidden = !planSrc;
+  if (planSrc) planLink.href = planSrc;
+}
+
+/* --- Tabulka všech bytů --- */
+
+function renderTable() {
+  tableBody.innerHTML = apartments.map((apartment) => `
+    <tr data-unit-id="${apartment.id}" tabindex="0">
+      <th scope="row">${apartment.id}</th>
+      <td>${floorLabels[apartment.floor]}</td>
+      <td>${apartment.layoutLabel}</td>
+      <td>${formatArea(apartment.area)}</td>
+      <td>${apartment.terrace === null ? "—" : formatArea(apartment.terrace)}</td>
+      <td>${apartment.garden === null ? "—" : formatArea(apartment.garden)}</td>
+      <td class="picker-table__price">${formatPrice(apartment.price)}</td>
+      <td><span class="picker-table__status${apartment.available ? "" : " is-reserved"}">${apartment.available ? "Volný" : "Rezervovaný"}</span></td>
+    </tr>`).join("");
+
+  tableBody.querySelectorAll("tr").forEach((row) => {
+    const open = () => {
+      const apartment = apartments.find((item) => item.id === row.dataset.unitId);
+      selectFloor(apartment.floor, apartment.id);
+      document.querySelector("#picker-top").scrollIntoView({ behavior: "smooth" });
+    };
+    row.addEventListener("click", open);
+    row.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") open();
+    });
+  });
+}
+
+/* --- Tlačítka pater (vždy dostupná, i bez souřadnic a na mobilu) --- */
+
+function renderFloorButtons() {
+  floorButtons.innerHTML = PICKER_CONFIG.floors.map((floor) => `
+    <button type="button" data-floor="${floor.id}" aria-pressed="false">
+      <strong>${floor.short}</strong><span>${freeLabel(freeCount(floor.id))}</span>
+    </button>`).join("");
+  floorButtons.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => selectFloor(button.dataset.floor));
+  });
+}
+
+backButton.addEventListener("click", backToBuilding);
+
+renderFloorButtons();
+renderTable();
+
+// Odkaz typu vyber-bytu.html#A5 rovnou otevře daný byt
+const initialUnit = apartments.find((apartment) => apartment.id === decodeURIComponent(location.hash.slice(1)));
+if (initialUnit) {
+  selectFloor(initialUnit.floor, initialUnit.id);
+} else {
+  backToBuilding();
+}
