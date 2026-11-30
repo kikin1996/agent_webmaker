@@ -424,8 +424,67 @@ function renderDetail() {
 
 /* --- Tabulka všech bytů --- */
 
+const tableFilters = document.querySelector("#table-filters");
+const tableCount = document.querySelector("#table-count");
+const tableReset = document.querySelector("#table-reset");
+const tableEmpty = document.querySelector("#table-empty");
+const tableSort = { key: "id", direction: 1 };
+const floorOrder = ["1NP", "2NP", "3NP - podkroví"];
+
+function filteredApartments() {
+  const form = new FormData(tableFilters);
+  const layout = form.get("layout");
+  const floor = form.get("floor");
+  const maxPrice = Number(form.get("maxPrice")) || Infinity;
+
+  const sortValue = (apartment) => {
+    if (tableSort.key === "id") return Number(apartment.id.slice(1));
+    if (tableSort.key === "floor") return floorOrder.indexOf(apartment.floor);
+    return apartment[tableSort.key] ?? -1;
+  };
+
+  return apartments
+    .filter((apartment) => !layout || apartment.layout === layout)
+    .filter((apartment) => !floor || apartment.floor === floor)
+    .filter((apartment) => apartment.price === null || apartment.price <= maxPrice)
+    .filter((apartment) => !form.has("garden") || apartment.garden !== null)
+    .filter((apartment) => !form.has("available") || apartment.available)
+    .sort((a, b) => {
+      const x = sortValue(a);
+      const y = sortValue(b);
+      const result = typeof x === "string" ? x.localeCompare(y, "cs") : x - y;
+      return (result || Number(a.id.slice(1)) - Number(b.id.slice(1))) * tableSort.direction;
+    });
+}
+
+function isFiltered() {
+  const form = new FormData(tableFilters);
+  return Boolean(form.get("layout") || form.get("floor") || form.get("maxPrice") || form.has("garden") || form.has("available"));
+}
+
+function unitCountLabel(count) {
+  if (count === 1) return "1 apartmán";
+  if (count >= 2 && count <= 4) return `${count} apartmány`;
+  return `${count} apartmánů`;
+}
+
 function renderTable() {
-  tableBody.innerHTML = apartments.map((apartment) => `
+  const visible = filteredApartments();
+  tableCount.textContent = `Zobrazeno ${unitCountLabel(visible.length)} z ${apartments.length}`;
+  tableReset.hidden = !isFiltered();
+  tableEmpty.hidden = visible.length > 0;
+
+  document.querySelectorAll(".picker-table thead th").forEach((th) => {
+    const button = th.querySelector("[data-sort]");
+    if (!button) return;
+    if (button.dataset.sort === tableSort.key) {
+      th.setAttribute("aria-sort", tableSort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  });
+
+  tableBody.innerHTML = visible.map((apartment) => `
     <tr data-unit-id="${apartment.id}" tabindex="0">
       <th scope="row">${apartment.id}</th>
       <td>${floorLabels[apartment.floor]}</td>
@@ -448,7 +507,26 @@ function renderTable() {
       if (event.key === "Enter") open();
     });
   });
+
+  syncSelectedUnit();
 }
+
+tableFilters.addEventListener("change", renderTable);
+tableFilters.addEventListener("submit", (event) => event.preventDefault());
+
+tableReset.addEventListener("click", () => {
+  tableFilters.reset();
+  renderTable();
+});
+
+document.querySelectorAll(".picker-table [data-sort]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const key = button.dataset.sort;
+    tableSort.direction = tableSort.key === key ? -tableSort.direction : 1;
+    tableSort.key = key;
+    renderTable();
+  });
+});
 
 /* --- Tlačítka pater (vždy dostupná, i bez souřadnic a na mobilu) --- */
 

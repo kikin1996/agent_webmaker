@@ -77,22 +77,64 @@
           <p class="eyebrow">Přehled</p>
           <h2 id="picker-table-title">Všechny apartmány</h2>
         </div>
+
+        <form class="table-filters" id="table-filters" aria-label="Filtrování apartmánů">
+          <fieldset class="table-filters__group">
+            <legend>Dispozice</legend>
+            <div class="filter-chips">
+              <label><input type="radio" name="layout" value="" checked><span>Vše</span></label>
+              <label><input type="radio" name="layout" value="1+kk"><span>1+kk</span></label>
+              <label><input type="radio" name="layout" value="2+kk"><span>2+kk</span></label>
+              <label><input type="radio" name="layout" value="3+kk"><span>3+kk</span></label>
+            </div>
+          </fieldset>
+          <label class="table-filters__select">
+            <span>Podlaží</span>
+            <select name="floor">
+              <option value="">Všechna</option>
+              <option value="1NP">1. NP</option>
+              <option value="2NP">2. NP</option>
+              <option value="3NP - podkroví">3. NP · podkroví</option>
+            </select>
+          </label>
+          <label class="table-filters__select">
+            <span>Cena do</span>
+            <select name="maxPrice">
+              <option value="">Bez omezení</option>
+              <option value="5000000">5 mil. Kč</option>
+              <option value="7000000">7 mil. Kč</option>
+              <option value="9000000">9 mil. Kč</option>
+              <option value="11000000">11 mil. Kč</option>
+            </select>
+          </label>
+          <div class="table-filters__toggles">
+            <label class="filter-toggle"><input type="checkbox" name="garden"><span>Se zahrádkou</span></label>
+            <label class="filter-toggle"><input type="checkbox" name="available"><span>Pouze volné</span></label>
+          </div>
+        </form>
+
+        <div class="table-filters__summary">
+          <p id="table-count" aria-live="polite"></p>
+          <button type="button" id="table-reset" hidden>Zrušit filtry ×</button>
+        </div>
+
         <div class="picker-table__scroll">
           <table>
             <thead>
               <tr>
-                <th scope="col">Byt</th>
-                <th scope="col">Podlaží</th>
-                <th scope="col">Dispozice</th>
-                <th scope="col">Plocha</th>
-                <th scope="col">Terasa / balkon</th>
-                <th scope="col">Předzahrádka</th>
-                <th scope="col">Cena s DPH</th>
+                <th scope="col" aria-sort="ascending"><button type="button" data-sort="id">Byt</button></th>
+                <th scope="col"><button type="button" data-sort="floor">Podlaží</button></th>
+                <th scope="col"><button type="button" data-sort="layout">Dispozice</button></th>
+                <th scope="col"><button type="button" data-sort="area">Plocha</button></th>
+                <th scope="col"><button type="button" data-sort="terrace">Terasa / balkon</button></th>
+                <th scope="col"><button type="button" data-sort="garden">Předzahrádka</button></th>
+                <th scope="col"><button type="button" data-sort="price">Cena s DPH</button></th>
                 <th scope="col">Stav</th>
               </tr>
             </thead>
             <tbody id="picker-table-body"></tbody>
           </table>
+          <p class="picker-table__empty" id="table-empty" hidden>Tomuto výběru neodpovídá žádný apartmán. Zkuste filtry upravit.</p>
         </div>
         <p class="disclaimer">Plochy, ceny a dostupnost vycházejí z aktuálního ceníku. Před poptávkou je prosím ověřte u prodejce. Vizualizace jsou orientační.</p>
       </section>
