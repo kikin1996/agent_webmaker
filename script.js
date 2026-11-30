@@ -18,18 +18,20 @@ const apartmentPhotos = {
 };
 
 const apartments = [
-  { id: "A1", floor: "1NP", layout: "2+kk", layoutLabel: "2+kk · bezbariérový", area: 65.8, garden: 50, terrace: 29, cellarParking: "7,2; S1", price: 10221000, planPdf: "A001-Marianska-pdf-2.pdf", available: true },
-  { id: "A2", floor: "1NP", layout: "1+kk", layoutLabel: "1+kk", area: 32, garden: 26, terrace: 10, cellarParking: "5,0; P2", price: 4938500, planPdf: "A002-Marianska-PDF-1.pdf", available: true },
-  { id: "A3", floor: "1NP", layout: "1+kk", layoutLabel: "1+kk", area: 34.3, garden: 26, terrace: 10, cellarParking: "5,6; P9", price: 4968500, planPdf: "A003-Marianska-PDF.pdf", available: true },
-  { id: "A4", floor: "1NP", layout: "2+kk", layoutLabel: "2+kk", area: 69.1, garden: 50, terrace: 29, cellarParking: "8,0; S2", price: 10261000, planPdf: "A004-Marianska-PDF.pdf", available: true },
-  { id: "A5", floor: "2NP", layout: "3+kk", layoutLabel: "3+kk", area: 73.4, garden: null, terrace: 25.7, cellarParking: "11,5; P4", price: 11197000, planPdf: "A005-Marianska-PDF.pdf", available: true },
-  { id: "A6", floor: "2NP", layout: "2+kk", layoutLabel: "2+kk", area: 55.2, garden: null, terrace: 14, cellarParking: "7,5; P3", price: 7523000, planPdf: "A006-Marianska-PDF.pdf", available: true },
-  { id: "A7", floor: "2NP", layout: "2+kk", layoutLabel: "2+kk", area: 49.8, garden: null, terrace: 14, cellarParking: "5,75; P8", price: 7435500, planPdf: "A007-Marianska-PDF.pdf", available: true },
-  { id: "A8", floor: "2NP", layout: "3+kk", layoutLabel: "3+kk", area: 73.4, garden: null, terrace: 25.7, cellarParking: "7,5; P7", price: 10997000, planPdf: "A008-Marianska-PDF.pdf", available: true },
-  { id: "A9", floor: "3NP - podkroví", layout: "3+kk", layoutLabel: "3+kk", area: 83.6, garden: null, terrace: 5.2, cellarParking: "11,5; P1", price: 11103500, planPdf: "A009-Marianska-PDF.pdf", available: true },
-  { id: "A10", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 55.3, garden: null, terrace: 15, cellarParking: "7,2; P5", price: null, planPdf: "A0010-Marianska-PDF.pdf", available: true },
-  { id: "A11", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 55.3, garden: null, terrace: 15, cellarParking: "5,6; P6", price: 7478000, planPdf: "A0011-Marianska-PDF.pdf", available: true },
-  { id: "A12", floor: "3NP - podkroví", layout: "3+kk", layoutLabel: "3+kk", area: 83.6, garden: null, terrace: 5.2, cellarParking: "10,0; P10", price: 11028500, planPdf: "A0012-Marianska-PDF.pdf", available: true }
+  { id: "A1", floor: "1NP", layout: "2+kk", layoutLabel: "2+kk", area: 58.6, garden: 42, terrace: 31, cellar: 7.2, price: 10031000, available: true },
+  { id: "A2", floor: "1NP", layout: "1+kk", layoutLabel: "1+kk", area: 27.1, garden: 21.5, terrace: 10.5, cellar: 5.2, price: 4551000, available: true },
+  { id: "A3", floor: "1NP", layout: "2+kk", layoutLabel: "2+kk", area: 39.9, garden: 32.3, terrace: 15.9, cellar: 5.2, price: 6603000, available: true },
+  { id: "A4", floor: "1NP", layout: "2+kk", layoutLabel: "2+kk", area: 45.9, garden: 31.3, terrace: 25.8, cellar: 5.25, price: 7905500, available: true },
+  { id: "A5", floor: "2NP", layout: "3+kk", layoutLabel: "3+kk", area: 66.2, garden: null, terrace: 25.7, cellar: 7.2, price: 10582000, available: true },
+  { id: "A6", floor: "2NP", layout: "2+kk", layoutLabel: "2+kk", area: 44.8, garden: null, terrace: 14, cellar: 5.25, price: 7010500, available: true },
+  { id: "A7", floor: "2NP", layout: "2+kk", layoutLabel: "2+kk", area: 44.8, garden: null, terrace: 14, cellar: 5.25, price: 7010500, available: true },
+  { id: "A8", floor: "2NP", layout: "3+kk", layoutLabel: "3+kk", area: 66.2, garden: null, terrace: 25.7, cellar: 7.2, price: 10582000, available: true },
+  { id: "A9", floor: "3NP - podkroví", layout: "1+kk", layoutLabel: "1+kk", area: 32.4, garden: null, terrace: null, cellar: 5.25, price: 4636500, available: true },
+  { id: "A10", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 41.1, garden: null, terrace: 5.2, cellar: 5.4, price: 6078500, available: true },
+  { id: "A11", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 39.5, garden: null, terrace: 15, cellar: 5.4, price: 6352500, available: true },
+  { id: "A12", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 44.8, garden: null, terrace: 15, cellar: 7.2, price: 7158000, available: true },
+  { id: "A13", floor: "3NP - podkroví", layout: "1+kk", layoutLabel: "1+kk", area: 29.8, garden: null, terrace: 5.2, cellar: 5, price: 4533000, available: true },
+  { id: "A14", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 43.6, garden: null, terrace: null, cellar: 7.2, price: 6246000, available: true }
 ];
 
 const floorLabels = {
@@ -123,17 +125,17 @@ function showUnitDetail(apartment) {
   document.querySelector("#unit-detail-title").textContent = `Apartmán ${apartment.id} · ${apartment.layoutLabel}`;
   document.querySelector("#unit-detail-status").textContent = apartment.available ? "Volný dle zveřejněného ceníku" : "Rezervovaný";
   document.querySelector("#unit-detail-price").textContent = formatPrice(apartment.price);
-  document.querySelector("#unit-detail-note").textContent = apartment.price === null
-    ? "Cena je v online ceníku zapsaná nejednoznačně. Ověřte ji prosím u prodejce."
-    : "Plocha je převzatá z detailní karty apartmánu; online ceník u některých jednotek uvádí jinou výměru. Cenu a dostupnost vám potvrdí prodejce.";
-  document.querySelector("#unit-plan").href = `https://apartmany-marianska.cz/wp-content/uploads/2026/06/${apartment.planPdf}`;
+  document.querySelector("#unit-detail-note").textContent = "Ceny a dostupnost vycházejí z aktuálního ceníku. Konečné podmínky vám potvrdí prodejce.";
+  const planLink = document.querySelector("#unit-plan");
+  planLink.hidden = !apartment.planPdf;
+  if (apartment.planPdf) planLink.href = `https://apartmany-marianska.cz/wp-content/uploads/2026/06/${apartment.planPdf}`;
 
   const specs = [
     ["Podlaží", floorLabels[apartment.floor]],
     ["Podlahová plocha", formatArea(apartment.area)],
     ["Předzahrádka", apartment.garden === null ? "—" : formatArea(apartment.garden)],
-    ["Terasa", formatArea(apartment.terrace)],
-    ["Sklep / parkovací stání dle ceníku", apartment.cellarParking]
+    ["Terasa / balkon", apartment.terrace === null ? "—" : formatArea(apartment.terrace)],
+    ["Sklep", formatArea(apartment.cellar)]
   ];
   unitSpecs.innerHTML = specs.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("");
 
