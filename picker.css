@@ -288,3 +288,61 @@
 @media (prefers-reduced-motion: reduce) {
   .picker-view.is-entering-right, .picker-view.is-entering-left, .picker-detail { animation: none; }
 }
+
+/* --- Editační režim souřadnic (?edit) --- */
+
+.image-map__overlay.is-editing { cursor: crosshair; }
+
+.image-map__overlay.is-editing polygon { cursor: crosshair; }
+
+.coord-editor__draft { pointer-events: none; }
+
+.coord-editor__shape { fill: rgba(214, 48, 49, .25); stroke: #d63031; stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+.coord-editor__draft circle { fill: #d63031; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+.coord-editor {
+  position: fixed;
+  z-index: 20;
+  right: 16px;
+  bottom: 16px;
+  width: min(380px, calc(100vw - 32px));
+  padding: 16px;
+  background: #202923;
+  box-shadow: 0 12px 40px rgba(0,0,0,.3);
+  color: var(--white);
+  font-size: 12px;
+}
+
+.coord-editor p { margin: 0 0 8px; }
+
+.coord-editor__title { color: #e07b6a; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+.coord-editor__context { font-weight: 600; }
+
+.coord-editor__help, .coord-editor__cursor { color: rgba(255,255,255,.65); }
+
+.coord-editor textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: #151b17;
+  color: var(--white);
+  font: 12px/1.5 Consolas, monospace;
+  resize: vertical;
+}
+
+.coord-editor__actions { display: flex; gap: 8px; margin-top: 8px; }
+
+.coord-editor__actions button {
+  flex: 1;
+  padding: 9px 6px;
+  border: 1px solid rgba(255,255,255,.4);
+  background: transparent;
+  color: var(--white);
+  font: 600 10px var(--sans);
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+
+.coord-editor__actions button:first-child { border-color: #d63031; background: #d63031; }

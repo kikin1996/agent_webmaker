@@ -4,24 +4,57 @@
    Souřadnice se zadávají v pixelech VŮČI PŮVODNÍMU OBRÁZKU (ne vůči obrazovce).
    Formát polygonu: "x,y x,y x,y ..." — body v pořadí po obvodu.
    Dokud je polygon prázdný (""), na obrázku se nekreslí a patro / byt
-   se vybírá tlačítky pod obrázkem.
+   se vybírá tlačítky nad obrázkem.
+
+   JAK ZÍSKAT SOUŘADNICE: otevřete vyber-bytu.html?edit
+   → klikáním do obrázku naklikáte body polygonu a zkopírujete je sem.
+
+   Aktuální hodnoty jsou ODHAD (patra na fotce) a SCHÉMA (půdorysy pater
+   v plans/*.svg). Po dodání skutečných půdorysů vyměňte obrázek
+   a překreslete polygony bytů.
    ========================================================================== */
 
 const PICKER_CONFIG = {
-  // Fotka / vizualizace budovy, na které se klikají patra
+  // Fotka / vizualizace budovy, na které se klikají patra (2560 × 1438 px)
   buildingImage: "https://apartmany-marianska.cz/wp-content/uploads/2024/03/1aaaa-scaled.jpg",
 
   floors: [
-    { id: "3NP - podkroví", short: "3. NP", polygon: "" },
-    { id: "2NP", short: "2. NP", polygon: "" },
-    { id: "1NP", short: "1. NP", polygon: "" }
+    { id: "3NP - podkroví", short: "3. NP", polygon: "666,602 2048,442 2054,531 602,717" },
+    { id: "2NP", short: "2. NP", polygon: "602,717 2054,531 2054,640 602,851" },
+    { id: "1NP", short: "1. NP", polygon: "602,851 2054,640 2054,765 710,988" }
   ],
 
-  // Půdorysy pater: obrázek + polygon pro každý byt (v pixelech půdorysu)
+  // Půdorysy pater: obrázek + polygon pro každý byt (v pixelech půdorysu, schéma má 1600 × 1000 px)
   floorPlans: {
-    "1NP": { image: "", units: { A1: "", A2: "", A3: "", A4: "" } },
-    "2NP": { image: "", units: { A5: "", A6: "", A7: "", A8: "" } },
-    "3NP - podkroví": { image: "", units: { A9: "", A10: "", A11: "", A12: "", A13: "", A14: "" } }
+    "1NP": {
+      image: "plans/plan-1np.svg",
+      units: {
+        A1: "120,300 585,300 585,760 120,760",
+        A2: "585,300 800,300 800,760 585,760",
+        A3: "800,300 1116,300 1116,760 800,760",
+        A4: "1116,300 1480,300 1480,760 1116,760"
+      }
+    },
+    "2NP": {
+      image: "plans/plan-2np.svg",
+      units: {
+        A5: "120,300 526,300 526,760 120,760",
+        A6: "526,300 800,300 800,760 526,760",
+        A7: "800,300 1074,300 1074,760 800,760",
+        A8: "1074,300 1480,300 1480,760 1074,760"
+      }
+    },
+    "3NP - podkroví": {
+      image: "plans/plan-3np.svg",
+      units: {
+        A9: "120,300 311,300 311,760 120,760",
+        A10: "311,300 553,300 553,760 311,760",
+        A11: "553,300 785,300 785,760 553,760",
+        A12: "785,300 1049,300 1049,760 785,760",
+        A13: "1049,300 1224,300 1224,760 1049,760",
+        A14: "1224,300 1480,300 1480,760 1224,760"
+      }
+    }
   },
 
   // Půdorysy jednotlivých bytů (obrázek nebo PDF) — klíč = označení bytu
@@ -32,6 +65,7 @@ const PICKER_CONFIG = {
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const CONTACT_EMAIL = "marketa.francova@bcas.cz";
+const EDIT_MODE = new URLSearchParams(location.search).has("edit");
 
 const stage = document.querySelector("#picker-stage");
 const subtitle = document.querySelector("#picker-subtitle");
@@ -67,7 +101,7 @@ document.querySelector("#current-year").textContent = new Date().getFullYear();
 /* --- Pomocné funkce pro obrázek s SVG vrstvou --- */
 
 // Vytvoří obrázek a nad něj SVG, jehož viewBox odpovídá pixelům obrázku.
-function createImageMap(src, alt, onReady) {
+function createImageMap(src, alt, onReady, editContext) {
   const wrap = document.createElement("div");
   wrap.className = "image-map";
 
@@ -82,6 +116,7 @@ function createImageMap(src, alt, onReady) {
   img.addEventListener("load", () => {
     svg.setAttribute("viewBox", `0 0 ${img.naturalWidth} ${img.naturalHeight}`);
     onReady(svg, img);
+    if (EDIT_MODE) attachEditor(svg, editContext, img);
   });
 
   img.src = src;
@@ -136,6 +171,90 @@ function createTooltip(svg, polygon, title, text, scale) {
   return group;
 }
 
+/* --- Editační režim (vyber-bytu.html?edit): naklikání souřadnic --- */
+
+const editor = { svg: null, points: [], draft: null, panel: null };
+
+function buildEditorPanel() {
+  const panel = document.createElement("aside");
+  panel.className = "coord-editor";
+  panel.innerHTML = `
+    <p class="coord-editor__title">Režim úprav souřadnic</p>
+    <p class="coord-editor__context" data-role="context"></p>
+    <p class="coord-editor__help">Klikejte do obrázku po obvodu oblasti. Patra přepínejte tlačítky nad obrázkem.</p>
+    <p class="coord-editor__cursor" data-role="cursor">Kurzor: —</p>
+    <textarea data-role="output" rows="3" readonly placeholder="Zatím žádné body"></textarea>
+    <div class="coord-editor__actions">
+      <button type="button" data-action="copy">Kopírovat</button>
+      <button type="button" data-action="undo">Zpět bod</button>
+      <button type="button" data-action="clear">Vymazat</button>
+    </div>`;
+  panel.addEventListener("click", (event) => {
+    const action = event.target.dataset.action;
+    if (action === "undo") editor.points.pop();
+    if (action === "clear") editor.points = [];
+    if (action === "copy") {
+      const output = panel.querySelector("[data-role=output]");
+      output.select();
+      navigator.clipboard?.writeText(output.value).catch(() => document.execCommand("copy"));
+      event.target.textContent = "Zkopírováno ✓";
+      setTimeout(() => { event.target.textContent = "Kopírovat"; }, 1400);
+    }
+    drawDraft();
+  });
+  document.body.append(panel);
+  return panel;
+}
+
+function drawDraft() {
+  editor.panel.querySelector("[data-role=output]").value = editor.points.map((point) => point.join(",")).join(" ");
+  if (!editor.draft) return;
+  const scale = editor.svg.viewBox.baseVal.width / 1600;
+  editor.draft.replaceChildren();
+  const shape = document.createElementNS(SVG_NS, "polygon");
+  shape.setAttribute("points", editor.points.map((point) => point.join(",")).join(" "));
+  shape.setAttribute("class", "coord-editor__shape");
+  editor.draft.append(shape);
+  editor.points.forEach(([x, y]) => {
+    const dot = document.createElementNS(SVG_NS, "circle");
+    Object.entries({ cx: x, cy: y, r: 7 * scale }).forEach(([key, value]) => dot.setAttribute(key, value));
+    editor.draft.append(dot);
+  });
+}
+
+function attachEditor(svg, context, img) {
+  editor.panel = editor.panel || buildEditorPanel();
+  editor.svg = svg;
+  editor.points = [];
+  editor.panel.querySelector("[data-role=context]").textContent = `${context} · obrázek ${img.naturalWidth} × ${img.naturalHeight} px`;
+
+  editor.draft = document.createElementNS(SVG_NS, "g");
+  editor.draft.setAttribute("class", "coord-editor__draft");
+  svg.append(editor.draft);
+  svg.classList.add("is-editing");
+
+  const toImagePoint = (event) => {
+    const point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    const mapped = point.matrixTransform(svg.getScreenCTM().inverse());
+    return [Math.round(mapped.x), Math.round(mapped.y)];
+  };
+
+  // Zachytí klik dřív, než se dostane k polygonu patra / bytu
+  svg.addEventListener("click", (event) => {
+    event.stopPropagation();
+    editor.points.push(toImagePoint(event));
+    drawDraft();
+  }, true);
+
+  svg.addEventListener("mousemove", (event) => {
+    editor.panel.querySelector("[data-role=cursor]").textContent = `Kurzor: ${toImagePoint(event).join(", ")}`;
+  });
+
+  drawDraft();
+}
+
 /* --- Pohled: budova --- */
 
 function renderBuilding() {
@@ -153,7 +272,7 @@ function renderBuilding() {
       svg.append(group);
       group.append(createTooltip(svg, polygon, floor.short, freeLabel(freeCount(floor.id)), scale));
     });
-  });
+  }, "Budova → PICKER_CONFIG.floors[…].polygon");
 
   view.append(map);
   return view;
@@ -181,7 +300,7 @@ function renderFloor(floorId) {
         group.append(createTooltip(svg, polygon, unitId, apartment ? `${apartment.layout} · ${formatArea(apartment.area)}` : "", scale));
       });
       syncSelectedUnit();
-    });
+    }, `Půdorys ${floorLabels[floorId]} → PICKER_CONFIG.floorPlans["${floorId}"].units.…`);
     view.append(map);
   } else {
     // Náhradní zobrazení, dokud není půdorys patra

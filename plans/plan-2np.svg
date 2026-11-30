@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#efede6"/>
+  <text x="120" y="110" font-family="Georgia, serif" font-size="54" fill="#26302b">2. NP</text>
+  <text x="120" y="160" font-family="Arial, sans-serif" font-size="24" fill="#6d756d" letter-spacing="3">SCHEMATICKÝ PŮDORYS · ORIENTAČNÍ</text>
+  <rect x="120" y="210" width="1360" height="90" fill="#dcd8ce" stroke="#26302b" stroke-width="6"/>
+  <text x="800" y="266" font-family="Arial, sans-serif" font-size="26" fill="#6d756d" text-anchor="middle" letter-spacing="4">CHODBA · SCHODIŠTĚ</text>
+  <rect x="120" y="300" width="406" height="460" fill="#fbfaf7" stroke="#26302b" stroke-width="6"/>
+  <rect x="134" y="760" width="378" height="120" fill="#e3e6dc" stroke="#9aa392" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="323" y="490" font-family="Georgia, serif" font-size="64" fill="#26302b" text-anchor="middle">A5</text>
+  <text x="323" y="555" font-family="Arial, sans-serif" font-size="30" fill="#9c7058" text-anchor="middle" font-weight="bold">3+kk</text>
+  <text x="323" y="600" font-family="Arial, sans-serif" font-size="28" fill="#6d756d" text-anchor="middle">66,2 m²</text>
+  <rect x="526" y="300" width="274" height="460" fill="#fbfaf7" stroke="#26302b" stroke-width="6"/>
+  <rect x="540" y="760" width="246" height="120" fill="#e3e6dc" stroke="#9aa392" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="663" y="490" font-family="Georgia, serif" font-size="64" fill="#26302b" text-anchor="middle">A6</text>
+  <text x="663" y="555" font-family="Arial, sans-serif" font-size="30" fill="#9c7058" text-anchor="middle" font-weight="bold">2+kk</text>
+  <text x="663" y="600" font-family="Arial, sans-serif" font-size="28" fill="#6d756d" text-anchor="middle">44,8 m²</text>
+  <rect x="800" y="300" width="274" height="460" fill="#fbfaf7" stroke="#26302b" stroke-width="6"/>
+  <rect x="814" y="760" width="246" height="120" fill="#e3e6dc" stroke="#9aa392" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="937" y="490" font-family="Georgia, serif" font-size="64" fill="#26302b" text-anchor="middle">A7</text>
+  <text x="937" y="555" font-family="Arial, sans-serif" font-size="30" fill="#9c7058" text-anchor="middle" font-weight="bold">2+kk</text>
+  <text x="937" y="600" font-family="Arial, sans-serif" font-size="28" fill="#6d756d" text-anchor="middle">44,8 m²</text>
+  <rect x="1074" y="300" width="406" height="460" fill="#fbfaf7" stroke="#26302b" stroke-width="6"/>
+  <rect x="1088" y="760" width="378" height="120" fill="#e3e6dc" stroke="#9aa392" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="1277" y="490" font-family="Georgia, serif" font-size="64" fill="#26302b" text-anchor="middle">A8</text>
+  <text x="1277" y="555" font-family="Arial, sans-serif" font-size="30" fill="#9c7058" text-anchor="middle" font-weight="bold">3+kk</text>
+  <text x="1277" y="600" font-family="Arial, sans-serif" font-size="28" fill="#6d756d" text-anchor="middle">66,2 m²</text>
+  <text x="800" y="940" font-family="Arial, sans-serif" font-size="24" fill="#6d756d" text-anchor="middle" letter-spacing="3">BALKONY · JIŽNÍ STRANA</text>
+</svg>
