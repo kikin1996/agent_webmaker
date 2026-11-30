@@ -47,39 +47,70 @@
 
 /* --- Tlačítka pater --- */
 
+/* Patra ve sloupci vlevo od obrázku */
+.picker-layout {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+}
+
 .picker-floors {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-bottom: 14px;
-  border: 1px solid var(--line);
+  gap: 10px;
+  justify-items: start;
 }
 
 .picker-floors button {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 16px 18px;
+  display: grid;
+  gap: 4px;
+  min-width: 84px;
+  padding: 8px 14px 7px;
   border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--sans);
+  background: #a39b90;
+  color: var(--white);
   text-align: left;
   cursor: pointer;
-  transition: background .2s ease, color .2s ease;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
 }
 
-.picker-floors button + button { border-left: 1px solid var(--line); }
+.picker-floors button strong { font: 600 14px/1 var(--narrow); letter-spacing: .08em; }
 
-.picker-floors button strong { font-family: var(--serif); font-size: 19px; font-weight: 400; }
+.picker-floors button span { color: rgba(255,255,255,.85); font: 400 10px/1.1 var(--narrow); letter-spacing: .02em; }
 
-.picker-floors button span { color: var(--muted); font-size: 10px; }
+.picker-floors button:hover,
+.picker-floors button:focus-visible { background: var(--terracotta); transform: translateX(4px); }
 
-.picker-floors button:hover { background: #efeee9; }
+.picker-floors button[aria-pressed="true"] { background: var(--accent); }
 
-.picker-floors button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+/* --- Úvodní animace: patra dopadají na dům (jako olympstrahov.cz) --- */
 
-.picker-floors button[aria-pressed="true"] span { color: rgba(255,255,255,.7); }
+.picker-intro { position: absolute; inset: 0; pointer-events: none; }
+
+.picker-intro img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation:
+    picker-intro-drop .72s cubic-bezier(.22, .61, .36, 1) calc(var(--i) * .17s) both,
+    picker-intro-show .29s linear calc(var(--i) * .17s) both;
+}
+
+.image-map.is-intro .image-map__overlay { visibility: hidden; }
+
+.is-picker-intro .picker-floors button { opacity: 0; }
+
+.is-picker-intro-run .picker-floors button {
+  animation: picker-intro-item .42s cubic-bezier(.22, .61, .36, 1) calc(var(--i) * .17s + .25s) both;
+}
+
+@keyframes picker-intro-drop { from { transform: translateY(-10%); } to { transform: none; } }
+
+@keyframes picker-intro-show { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes picker-intro-item { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
 /* --- Obrázek budovy / půdorysu s klikacími polygony --- */
 
@@ -272,8 +303,8 @@
   .picker-page { padding-top: 48px; }
   .picker-page__heading { flex-direction: column; align-items: stretch; }
   .picker-back { justify-content: center; }
-  .picker-floors { grid-template-columns: 1fr; }
-  .picker-floors button + button { border-top: 1px solid var(--line); border-left: 0; }
+  .picker-layout { grid-template-columns: 1fr; gap: 14px; }
+  .picker-floors { grid-auto-flow: column; justify-content: start; }
   .picker-detail { grid-template-columns: 1fr; }
   .picker-detail__media { min-height: 240px; order: -1; }
   .picker-detail__specs { grid-template-columns: 1fr; }
@@ -476,3 +507,31 @@
 @media (max-width: 560px) {
   .table-filters { grid-template-columns: 1fr; padding: 16px; }
 }
+
+/* --- Skutečné půdorysy pater (pudorysy/) --- */
+.image-map__area path {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: fill .2s ease;
+}
+
+.image-map__area:hover path,
+.image-map__area path:focus-visible { fill: rgba(184, 121, 104, .45); }
+
+.image-map__area.is-selected path { fill: rgba(156, 91, 73, .55); }
+
+.picker-stage:has(.image-map__area--unit) { background: #fff; }
+
+/* Karta bytu v detailu: celá, ne oříznutá */
+.picker-detail__media.is-plan { background: #fff; }
+
+.picker-detail__media.is-plan img { object-fit: contain; }
+
+.picker-detail__rooms { margin-top: 22px; }
+
+.picker-detail__rooms ul { margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+
+.picker-detail__rooms li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.picker-detail__rooms-note { margin: 8px 0 0; color: var(--muted); font-size: 12px; }

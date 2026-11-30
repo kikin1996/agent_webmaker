@@ -1,9 +1,9 @@
 // Sdílená data apartmánů — používá index.html i vyber-bytu.html
 
 const apartmentPhotos = {
-  "1+kk": "https://apartmany-marianska.cz/wp-content/uploads/2024/03/1kk_n1-min-scaled.jpg",
-  "2+kk": "https://apartmany-marianska.cz/wp-content/uploads/2024/03/2kk_n1-min-scaled.jpg",
-  "3+kk": "https://apartmany-marianska.cz/wp-content/uploads/2024/03/3kk_n1-min-scaled.jpg"
+  "1+kk": "img/vizualizace/1kk-2.webp",
+  "2+kk": "img/vizualizace/2kk-2.webp",
+  "3+kk": "img/vizualizace/3kk-2.webp"
 };
 
 const apartments = [

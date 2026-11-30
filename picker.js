@@ -16,7 +16,7 @@
 
 const PICKER_CONFIG = {
   // Fotka / vizualizace budovy, na které se klikají patra (2560 × 1438 px)
-  buildingImage: "https://apartmany-marianska.cz/wp-content/uploads/2024/03/1aaaa-scaled.jpg",
+  buildingImage: "img/vizualizace/ex-4-picker.webp",
 
   floors: [
     { id: "3NP - podkroví", short: "3. NP", polygon: "666,602 2048,442 2054,531 602,717" },
@@ -24,41 +24,37 @@ const PICKER_CONFIG = {
     { id: "1NP", short: "1. NP", polygon: "602,851 2054,640 2054,765 710,988" }
   ],
 
-  // Půdorysy pater: obrázek + polygon pro každý byt (v pixelech půdorysu, schéma má 1600 × 1000 px)
+  // Půdorysy pater z exportu agent_2d_pudorysy (složka pudorysy/).
+  // `svg` obsahuje pro každý byt <path class="byt" data-byt="N"> = klikací oblast.
+  // Místo `svg` lze zadat `units: { A1: "x,y x,y …" }` (polygony v pixelech obrázku).
   floorPlans: {
-    "1NP": {
-      image: "plans/plan-1np.svg",
-      units: {
-        A1: "120,300 585,300 585,760 120,760",
-        A2: "585,300 800,300 800,760 585,760",
-        A3: "800,300 1116,300 1116,760 800,760",
-        A4: "1116,300 1480,300 1480,760 1116,760"
-      }
-    },
-    "2NP": {
-      image: "plans/plan-2np.svg",
-      units: {
-        A5: "120,300 526,300 526,760 120,760",
-        A6: "526,300 800,300 800,760 526,760",
-        A7: "800,300 1074,300 1074,760 800,760",
-        A8: "1074,300 1480,300 1480,760 1074,760"
-      }
-    },
-    "3NP - podkroví": {
-      image: "plans/plan-3np.svg",
-      units: {
-        A9: "120,300 311,300 311,760 120,760",
-        A10: "311,300 553,300 553,760 311,760",
-        A11: "553,300 785,300 785,760 553,760",
-        A12: "785,300 1049,300 1049,760 785,760",
-        A13: "1049,300 1224,300 1224,760 1049,760",
-        A14: "1224,300 1480,300 1480,760 1224,760"
-      }
-    }
+    "1NP": { image: "pudorysy/podlazi/1NP.jpg", svg: "pudorysy/podlazi/1NP.svg" },
+    "2NP": { image: "pudorysy/podlazi/2NP.jpg", svg: "pudorysy/podlazi/2NP.svg" },
+    "3NP - podkroví": { image: "pudorysy/podlazi/3NP.jpg", svg: "pudorysy/podlazi/3NP.svg" }
   },
 
-  // Půdorysy jednotlivých bytů (obrázek nebo PDF) — klíč = označení bytu
-  unitPlans: {}
+  // Párování: číslo BYTu z půdorysů → označení bytu v ceníku.
+  // ZATÍM VÝCHOZÍ (BYT n = An), čeká na ověření ploch u klientky.
+  unitMap: { 1: "A1", 2: "A2", 3: "A3", 4: "A4", 5: "A5", 6: "A6", 7: "A7", 8: "A8", 9: "A9", 10: "A10", 11: "A11", 12: "A12", 13: "A13", 14: "A14" },
+
+  // Půdorysy jednotlivých bytů (obrázek nebo PDF) — klíč = označení bytu.
+  // Karty z exportu se doplní automaticky z pudorysy/byty.js.
+  unitPlans: {},
+
+  // Úvodní animace „dům padá po patrech“ (pixely obrázku budovy).
+  // Sloupec x1–x2 nad spodní hranou domu se nejdřív skryje a pak do něj
+  // odspodu nahoru dopadají vrstvy oddělené hranicemi pater.
+  intro: {
+    x1: 430,
+    x2: 2110,
+    // hranice odspodu: spodní hrana domu, 1/2 NP, 2/3 NP, 3 NP / střecha
+    lines: [
+      "430,800 600,860 710,995 2060,770 2110,760",
+      "430,700 602,851 2054,640 2110,632",
+      "430,580 602,717 2054,531 2110,523",
+      "430,470 602,609 2048,442 2110,435"
+    ]
+  }
 };
 
 /* ========================================================================== */
@@ -124,20 +120,31 @@ function createImageMap(src, alt, onReady, editContext) {
   return wrap;
 }
 
-function createPolygon(points, label, onSelect) {
-  const polygon = document.createElementNS(SVG_NS, "polygon");
-  polygon.setAttribute("points", points.trim());
-  polygon.setAttribute("tabindex", "0");
-  polygon.setAttribute("role", "button");
-  polygon.setAttribute("aria-label", label);
-  polygon.addEventListener("click", onSelect);
-  polygon.addEventListener("keydown", (event) => {
+function makeSelectable(shape, label, onSelect) {
+  shape.setAttribute("tabindex", "0");
+  shape.setAttribute("role", "button");
+  shape.setAttribute("aria-label", label);
+  shape.addEventListener("click", onSelect);
+  shape.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       onSelect();
     }
   });
-  return polygon;
+  return shape;
+}
+
+function createPolygon(points, label, onSelect) {
+  const polygon = document.createElementNS(SVG_NS, "polygon");
+  polygon.setAttribute("points", points.trim());
+  return makeSelectable(polygon, label, onSelect);
+}
+
+// Data z exportu půdorysů (pudorysy/byty.js) k bytu z ceníku
+function planUnitFor(apartmentId) {
+  if (typeof planUnits === "undefined") return null;
+  const entry = Object.entries(PICKER_CONFIG.unitMap).find(([, id]) => id === apartmentId);
+  return entry ? planUnits.find((unit) => unit.cislo === Number(entry[0])) : null;
 }
 
 // Štítek, který se ukáže při najetí myší na polygon (vpravo od jeho středu)
@@ -274,8 +281,78 @@ function renderBuilding() {
     });
   }, "Budova → PICKER_CONFIG.floors[…].polygon");
 
+  if (playIntro) {
+    playIntro = false;
+    startIntro(map);
+  }
+
   view.append(map);
   return view;
+}
+
+/* --- Úvodní animace: patra dopadají na dům odspodu nahoru --- */
+
+// Při prvním načtení (ne v editaci, ne při odkazu na byt, ne při omezení pohybu)
+let playIntro = !EDIT_MODE
+  && !location.hash
+  && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function startIntro(map) {
+  const { x1, x2, lines } = PICKER_CONFIG.intro;
+  const parse = (line) => line.trim().split(/\s+/).map((pair) => pair.split(",").map(Number));
+  const bounds = lines.map(parse);
+  const img = map.querySelector(".image-map__image");
+
+  const run = () => {
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
+    const pct = ([x, y]) => `${(x / w * 100).toFixed(3)}% ${(y / h * 100).toFixed(3)}%`;
+    const poly = (points) => `polygon(${points.map(pct).join(", ")})`;
+
+    // Spodní obrázek: všechno kromě sloupce nad domem
+    img.style.clipPath = poly([[0, 0], [x1, 0], ...bounds[0], [x2, 0], [w, 0], [w, h], [0, h]]);
+
+    // Vrstvy: mezi hranicí i a i+1, nejvyšší vrstva (střecha) až k hornímu okraji
+    const bands = bounds.map((lower, i) => {
+      const upper = bounds[i + 1] || [[x1, 0], [x2, 0]];
+      // spodní hrana o 3 px níž, aby mezi vrstvami nebyly vidět švy
+      return [...lower.map(([x, y]) => [x, y + 3]), ...[...upper].reverse()];
+    });
+
+    const layers = document.createElement("div");
+    layers.className = "picker-intro";
+    layers.setAttribute("aria-hidden", "true");
+    bands.forEach((band, i) => {
+      const layer = document.createElement("img");
+      layer.src = img.src;
+      layer.alt = "";
+      layer.style.clipPath = poly(band);
+      layer.style.setProperty("--i", i);
+      layers.append(layer);
+    });
+    map.append(layers);
+    map.classList.add("is-intro");
+    document.body.classList.add("is-picker-intro-run");
+
+    const finish = () => {
+      layers.remove();
+      img.style.clipPath = "";
+      map.classList.remove("is-intro");
+      document.body.classList.remove("is-picker-intro", "is-picker-intro-run");
+    };
+    // poslední vrstva: zpoždění (n-1) × 0,17 s + délka pádu 0,72 s
+    const timer = setTimeout(finish, (bands.length - 1) * 170 + 720 + 100);
+    map.addEventListener("pointerdown", () => { clearTimeout(timer); finish(); }, { once: true });
+  };
+
+  // Tlačítka pater se objeví postupně spolu s patry (spodní první)
+  const buttons = [...floorButtons.querySelectorAll("button")];
+  buttons.forEach((button, i) => button.style.setProperty("--i", buttons.length - 1 - i));
+  document.body.classList.add("is-picker-intro");
+
+  img.addEventListener("load", run, { once: true });
+  // pojistka: když se obrázek nenačte, nic nesmí zůstat skryté
+  img.addEventListener("error", () => document.body.classList.remove("is-picker-intro"), { once: true });
 }
 
 /* --- Pohled: patro --- */
@@ -286,18 +363,38 @@ function renderFloor(floorId) {
   const plan = PICKER_CONFIG.floorPlans[floorId];
 
   if (plan && plan.image) {
-    const map = createImageMap(plan.image, `Půdorys ${floorLabels[floorId]}`, (svg) => {
+    const addUnit = (svg, scale, unitId, shape) => {
+      const apartment = apartments.find((item) => item.id === unitId);
+      const group = document.createElementNS(SVG_NS, "g");
+      group.setAttribute("class", "image-map__area image-map__area--unit");
+      group.dataset.unitId = unitId;
+      group.append(shape);
+      svg.append(group);
+      group.append(createTooltip(svg, shape, unitId, apartment ? `${apartment.layout} · ${formatArea(apartment.area)}` : "", scale));
+    };
+
+    const map = createImageMap(plan.image, `Půdorys ${floorLabels[floorId]}`, async (svg) => {
       const scale = svg.viewBox.baseVal.width / 1600;
-      Object.entries(plan.units).forEach(([unitId, points]) => {
+      if (plan.svg) {
+        // Oblasti bytů z SVG exportu půdorysů
+        try {
+          const text = await (await fetch(plan.svg)).text();
+          const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+          doc.querySelectorAll("path[data-byt]").forEach((source) => {
+            const unitId = PICKER_CONFIG.unitMap[source.dataset.byt];
+            if (!unitId) return;
+            const path = document.createElementNS(SVG_NS, "path");
+            path.setAttribute("d", source.getAttribute("d"));
+            makeSelectable(path, `Apartmán ${unitId}`, () => selectUnit(unitId));
+            addUnit(svg, scale, unitId, path);
+          });
+        } catch {
+          // bez SVG zůstane půdorys jen jako obrázek; byty jdou vybrat v tabulce
+        }
+      }
+      Object.entries(plan.units || {}).forEach(([unitId, points]) => {
         if (!points.trim()) return;
-        const apartment = apartments.find((item) => item.id === unitId);
-        const group = document.createElementNS(SVG_NS, "g");
-        group.setAttribute("class", "image-map__area image-map__area--unit");
-        group.dataset.unitId = unitId;
-        const polygon = createPolygon(points, `Apartmán ${unitId}`, () => selectUnit(unitId));
-        group.append(polygon);
-        svg.append(group);
-        group.append(createTooltip(svg, polygon, unitId, apartment ? `${apartment.layout} · ${formatArea(apartment.area)}` : "", scale));
+        addUnit(svg, scale, unitId, createPolygon(points, `Apartmán ${unitId}`, () => selectUnit(unitId)));
       });
       syncSelectedUnit();
     }, `Půdorys ${floorLabels[floorId]} → PICKER_CONFIG.floorPlans["${floorId}"].units.…`);
@@ -385,7 +482,8 @@ function renderDetail() {
 
   const subject = encodeURIComponent(`Nezávazný dotaz – apartmán ${apartment.id}`);
   const body = encodeURIComponent(`Dobrý den,\n\nmám zájem o více informací k apartmánu ${apartment.id} (${apartment.layoutLabel}, ${formatArea(apartment.area)}), ${floorLabels[apartment.floor]}.\n\nProsím o potvrzení aktuální ceny a dostupnosti.\n\nDěkuji.`);
-  const planSrc = PICKER_CONFIG.unitPlans[apartment.id];
+  const planUnit = planUnitFor(apartment.id);
+  const planSrc = PICKER_CONFIG.unitPlans[apartment.id] || planUnit?.karta;
 
   const specs = [
     ["Podlahová plocha", formatArea(apartment.area)],
@@ -407,9 +505,10 @@ function renderDetail() {
 
   const media = document.querySelector("#detail-media");
   const caption = document.querySelector("#detail-media-caption");
+  media.closest("figure").classList.toggle("is-plan", Boolean(planSrc && !planSrc.toLowerCase().endsWith(".pdf")));
   if (planSrc && !planSrc.toLowerCase().endsWith(".pdf")) {
     media.src = planSrc;
-    media.alt = `Půdorys apartmánu ${apartment.id}`;
+    media.alt = `Karta a půdorys apartmánu ${apartment.id}`;
     caption.textContent = `Půdorys apartmánu ${apartment.id}`;
   } else {
     media.src = apartmentPhotos[apartment.layout];
@@ -417,9 +516,23 @@ function renderDetail() {
     caption.textContent = `Orientační vizualizace · ${apartment.layout}`;
   }
 
+  // Seznam místností z půdorysu
+  const rooms = document.querySelector("#detail-rooms");
+  rooms.hidden = !planUnit;
+  if (planUnit) {
+    const approx = planUnit.orientacni ? "cca " : "";
+    rooms.querySelector("ul").innerHTML = planUnit.mistnosti
+      .map(([name, area]) => `<li><span>${name}</span><span>${approx}${formatArea(area)}</span></li>`)
+      .join("");
+    rooms.querySelector("[data-role=note]").textContent = planUnit.orientacni
+      ? "Plochy místností jsou orientační, upřesní je projektant."
+      : "Užitné plochy místností bez balkonu a terasy.";
+  }
+
+  const pdf = planUnit?.kartaPdf || (planSrc?.toLowerCase().endsWith(".pdf") ? planSrc : null);
   const planLink = document.querySelector("#detail-plan");
-  planLink.hidden = !planSrc;
-  if (planSrc) planLink.href = planSrc;
+  planLink.hidden = !pdf;
+  if (pdf) planLink.href = pdf;
 }
 
 /* --- Tabulka všech bytů --- */
