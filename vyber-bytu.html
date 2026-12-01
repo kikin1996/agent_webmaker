@@ -7,6 +7,9 @@
     <meta name="description" content="Vyberte si apartmán v projektu Apartmány Mariánská. Interaktivní výběr podle podlaží s plochami, cenami a dostupností všech 14 apartmánů.">
     <title>Výběr bytu — Apartmány Mariánská</title>
     <link rel="preconnect" href="https://apartmany-marianska.cz">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="picker.css">
     <script src="data.js" defer></script>
@@ -30,7 +33,7 @@
           <a href="index.html#lokalita">Lokalita</a>
           <a href="index.html#standardy">Standardy</a>
           <a href="index.html#harmonogram">Harmonogram</a>
-          <a href="index.html#ke-stazeni">Ke stažení</a>
+          <a href="galerie.html">Galerie</a>
           <a class="navigation__contact" href="index.html#kontakt">Mám zájem</a>
         </nav>
       </div>
@@ -53,33 +56,42 @@
         <div class="picker-stage" id="picker-stage"></div>
       </div>
 
-      <section class="picker-detail" id="picker-detail" aria-labelledby="detail-title" hidden>
-        <div class="picker-detail__info">
-          <p class="eyebrow">Informace o apartmánu</p>
-          <span class="picker-detail__status" id="detail-status"></span>
-          <h2 id="detail-title"></h2>
-          <dl class="picker-detail__specs" id="detail-specs"></dl>
-          <div class="picker-detail__rooms" id="detail-rooms" hidden>
-            <p class="eyebrow">Místnosti</p>
-            <ul></ul>
-            <p class="picker-detail__rooms-note" data-role="note"></p>
+      <section class="unit-detail" id="picker-detail" aria-labelledby="detail-title" hidden>
+        <nav class="unit-detail__nav" aria-label="Procházení bytů">
+          <span class="unit-detail__crumb">Detail bytu</span>
+          <button type="button" id="detail-prev"><span aria-hidden="true">←</span> <span data-role="label"></span></button>
+          <button type="button" id="detail-up"><span aria-hidden="true">↑</span> <span data-role="label"></span></button>
+          <button type="button" id="detail-next"><span data-role="label"></span> <span aria-hidden="true">→</span></button>
+        </nav>
+
+        <div class="unit-detail__grid">
+          <figure class="unit-detail__plan">
+            <img id="detail-media" src="" alt="">
+          </figure>
+
+          <div class="unit-detail__info">
+            <div class="unit-detail__head">
+              <h2 id="detail-title"></h2>
+              <p id="detail-sub"></p>
+              <p class="unit-detail__status" id="detail-status"></p>
+            </div>
+
+            <div class="unit-detail__price">
+              <strong id="detail-price"></strong>
+              <span>(včetně DPH)</span>
+            </div>
+
+            <table class="unit-detail__rooms" id="detail-rooms"></table>
+            <p class="unit-detail__note" id="detail-note"></p>
+
+            <div class="unit-detail__actions">
+              <a class="unit-btn unit-btn--dark" id="detail-inquiry" href="mailto:marketa.francova@bcas.cz">Nezávazně poptat</a>
+              <a class="unit-btn" id="detail-plan" href="" target="_blank" rel="noreferrer" download hidden>Stáhnout kartu bytu</a>
+              <a class="unit-btn" href="index.html#standardy">Standardy</a>
+            </div>
+            <a class="unit-detail__phone" href="tel:+420736503190">Nebo zavolejte +420 736 503 190</a>
           </div>
-          <div class="picker-detail__price">
-            <span>Cena včetně DPH</span>
-            <strong id="detail-price"></strong>
-          </div>
-          <div class="picker-detail__actions">
-            <a class="button button--dark" id="detail-inquiry" href="mailto:marketa.francova@bcas.cz">
-              <span>Nezávazně poptat</span><span class="button__arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="unit-plan-link" id="detail-plan" href="" target="_blank" rel="noreferrer" hidden>Karta bytu (PDF) <span aria-hidden="true">↗</span></a>
-          </div>
-          <a class="picker-detail__phone" href="tel:+420736503190">Nebo zavolejte +420 736 503 190</a>
         </div>
-        <figure class="picker-detail__media">
-          <img id="detail-media" src="" alt="" loading="lazy">
-          <figcaption id="detail-media-caption"></figcaption>
-        </figure>
       </section>
 
       <section class="picker-table" aria-labelledby="picker-table-title">

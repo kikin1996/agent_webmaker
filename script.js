@@ -66,3 +66,13 @@ contactForm?.addEventListener("submit", (event) => {
   ].join("\n");
   window.location.href = `mailto:marketa.francova@bcas.cz?subject=${encodeURIComponent("Poptávka – Apartmány Mariánská")}&body=${encodeURIComponent(body)}`;
 });
+
+/* --- „Číst více“ u zkráceného textu (jen na mobilu) --- */
+document.querySelectorAll(".read-more").forEach((button) => {
+  const text = document.getElementById(button.getAttribute("aria-controls"));
+  button.addEventListener("click", () => {
+    const open = text.classList.toggle("is-open");
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Skrýt" : "Číst více";
+  });
+});

@@ -10,7 +10,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Semi+Condensed:wght@400;500&family=Gelasio:ital,wght@0,400;0,500;1,400&display=swap">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="gallery.css">
     <script>document.documentElement.classList.add("js-reveal");</script>
     <script src="script.js" defer></script>
   </head>
@@ -31,7 +35,7 @@
           <a href="#lokalita">Lokalita</a>
           <a href="#standardy">Standardy</a>
           <a href="#harmonogram">Harmonogram</a>
-          <a href="#ke-stazeni">Ke stažení</a>
+          <a href="galerie.html">Galerie</a>
           <a class="navigation__contact" href="#kontakt">Mám zájem</a>
         </nav>
       </div>
@@ -76,7 +80,8 @@
           <div class="split__copy">
             <p class="eyebrow" data-reveal="fade-up">Projekt</p>
             <h2 class="title" id="intro-title" data-reveal="fade-up">Hory jako<br>domov</h2>
-            <p class="body-text" data-reveal="fade-up">Apartmány Mariánská nabízejí pohodlné zázemí v srdci Krušných hor — 14 apartmánů od 27 do téměř 66 m² pro víkendy v přírodě, delší pobyty i vlastní investici. Malebná obec Mariánská leží nedaleko Jáchymova. V létě láká k pěším výletům a cyklistice, v zimě k běžkování i lyžování.</p>
+            <p class="body-text collapsible" id="projekt-text" data-reveal="fade-up">Apartmány Mariánská nabízejí pohodlné zázemí v srdci Krušných hor — 14 apartmánů od 27 do téměř 66 m² pro víkendy v přírodě, delší pobyty i vlastní investici. Malebná obec Mariánská leží nedaleko Jáchymova. V létě láká k pěším výletům a cyklistice, v zimě k běžkování i lyžování.</p>
+            <button class="read-more" type="button" aria-expanded="false" aria-controls="projekt-text">Číst více</button>
             <dl class="stats" data-reveal="stagger">
               <div><dt>14</dt><dd>Apartmánů</dd></div>
               <div><dt>2028</dt><dd>Dokončení</dd></div>
@@ -214,29 +219,22 @@
         </div>
       </section>
 
-      <!-- KE STAŽENÍ -->
-      <section class="downloads section" id="ke-stazeni" aria-labelledby="downloads-title">
-        <div class="container downloads__grid">
-          <figure class="geo-figure geo-figure--mini" data-reveal="mask">
-            <svg class="geo-lines" viewBox="0 0 300 300" aria-hidden="true">
-              <circle cx="150" cy="150" r="128" />
-              <line x1="0" y1="22" x2="300" y2="22" />
-              <line x1="0" y1="278" x2="300" y2="278" />
-              <line x1="150" y1="0" x2="150" y2="300" />
-            </svg>
-            <img src="img/vizualizace/2kk-1.webp" alt="Interiér apartmánu" loading="lazy">
-          </figure>
-          <div>
-            <p class="eyebrow" data-reveal="fade-up">Ke stažení</p>
-            <h2 class="title" id="downloads-title" data-reveal="fade-up">Dokumenty<br>k projektu</h2>
+      <!-- GALERIE -->
+      <section class="gallery-teaser section" id="galerie" aria-labelledby="gallery-title">
+        <div class="container">
+          <div class="gallery-teaser__head" data-reveal="fade-up">
+            <div>
+              <p class="eyebrow">Galerie</p>
+              <h2 class="title" id="gallery-title">Nahlédněte<br>dovnitř</h2>
+            </div>
+            <a class="button button--outline" href="galerie.html"><span>Celá galerie</span><svg class="button__arrow" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h14M9.5 .5 14 5l-4.5 4.5"/></svg></a>
           </div>
-          <div data-reveal="fade-up">
-            <!-- Dokumenty přidávejte jako položky seznamu:
-            <li><a href="dokumenty/nazev.pdf" download><span>Název dokumentu</span><small>PDF</small><i aria-hidden="true">↓</i></a></li>
-            a odstraňte odstavec downloads__empty. -->
-            <ul class="downloads__list"></ul>
-            <p class="downloads__empty">Dokumenty k projektu právě připravujeme ke stažení. Do té doby vám je rádi zašleme e-mailem.</p>
-            <a class="button button--outline" href="mailto:marketa.francova@bcas.cz?subject=%C5%BD%C3%A1dost%20o%20dokumenty%20%E2%80%93%20Apartm%C3%A1ny%20Mari%C3%A1nsk%C3%A1"><span>Vyžádat dokumenty</span><svg class="button__arrow" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h14M9.5 .5 14 5l-4.5 4.5"/></svg></a>
+          <div class="gallery-teaser__grid" data-reveal="stagger">
+            <a class="gallery-teaser__item gallery-teaser__item--wide" href="galerie.html#ex-1"><img src="img/vizualizace/nahledy/ex-1.webp" alt="Apartmánový dům Mariánská – exteriér" loading="lazy"></a>
+            <a class="gallery-teaser__item" href="galerie.html#2kk-3"><img src="img/vizualizace/nahledy/2kk-3.webp" alt="Obývací pokoj apartmánu 2+kk" loading="lazy"></a>
+            <a class="gallery-teaser__item" href="galerie.html#3kk-5"><img src="img/vizualizace/nahledy/3kk-5.webp" alt="Ložnice apartmánu 3+kk" loading="lazy"></a>
+            <a class="gallery-teaser__item" href="galerie.html#ex-3"><img src="img/vizualizace/nahledy/ex-3.webp" alt="Pohled na dům z jihu" loading="lazy"></a>
+            <a class="gallery-teaser__item" href="galerie.html#1kk-2"><img src="img/vizualizace/nahledy/1kk-2.webp" alt="Interiér apartmánu 1+kk" loading="lazy"></a>
           </div>
         </div>
       </section>

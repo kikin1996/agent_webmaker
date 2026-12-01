@@ -966,3 +966,103 @@ svg.button__arrow, .link-arrow__icon { width: 15px; height: 10px; flex: none; fi
 .downloads__grid { grid-template-columns: 190px minmax(0, 1fr) minmax(0, 340px); }
 
 .geo-figure--mini { width: 190px; }
+
+/* ==========================================================================
+   Mobilní optimalizace (poslední blok – přebíjí dřívější pravidla)
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* Ke stažení: fotka, nadpis a text pod sebou */
+  .downloads { padding: 64px 0; }
+  .downloads__grid { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+  .geo-figure--mini { width: 160px; }
+  .downloads .title { font-size: clamp(34px, 9vw, 48px); }
+}
+
+@media (max-width: 640px) {
+  /* Harmonogram: kroky pod sebou, rok vlevo, text vpravo */
+  .timeline-band__steps { grid-template-columns: 1fr; border-right: 0; border-top: 1px solid var(--terracotta); }
+  .timeline-band__steps li {
+    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-areas: "label label" "season text" "year text";
+    justify-items: start;
+    align-items: start;
+    gap: 4px 18px;
+    padding: 22px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--terracotta);
+    text-align: left;
+  }
+  .timeline-band__label { grid-area: label; margin-bottom: 8px; }
+  .timeline-band__steps strong { grid-area: season; margin: 0; font-size: 20px; }
+  .timeline-band__steps em { grid-area: year; font-size: 34px; }
+  .timeline-band__steps p { grid-area: text; margin: 0; align-self: center; }
+
+  /* menší svislé mezery mezi sekcemi */
+  .section { padding-top: 64px; padding-bottom: 64px; }
+
+  /* tlačítka přes celou šířku, ať se dobře mačkají */
+  .button { width: 100%; justify-content: space-between; }
+
+  /* kontaktní údaje a formulář */
+  .contact__grid { gap: 32px; }
+}
+
+/* mobil: dispozice 1+kk / 2+kk / 3+kk vedle sebe, malé fotky */
+@media (max-width: 900px) {
+  .layouts__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); border-right: 1px solid var(--terracotta); }
+  .layout-card { gap: 14px; padding: 14px 6px 6px; border-top: 0; border-left: 1px solid var(--terracotta); }
+  .layout-card__media--pill,
+  .layout-card__media--rect { width: 100%; max-width: 92px; height: auto; aspect-ratio: 1 / 2; }
+  .layout-card__media--pill { border-radius: 999px; }
+  .layout-card__media--circle { width: 100%; max-width: 92px; height: auto; aspect-ratio: 1; margin-block: auto; }
+  .layout-card__label { gap: 4px; }
+  .layout-card__label::before, .layout-card__label::after { display: none; }
+  .layout-card__label span { width: 100%; max-width: 74px; height: 34px; margin-inline: auto; font-size: 12px; letter-spacing: .06em; }
+}
+
+/* mobil: menší fotka v sekci Projekt (ovál s linkami) */
+@media (max-width: 900px) {
+  .split .geo-figure--pill { width: 62%; max-width: 230px; margin-inline: auto !important; }
+}
+
+/* mobil: čísla projektu (14 / 2028 / 3 / 27–66) na jednom řádku, menší */
+@media (max-width: 900px) {
+  .stats { flex-wrap: nowrap; justify-content: space-between; }
+  .stats > div { padding: 0 8px; gap: 4px; }
+  .stats > div:nth-child(3) { padding-left: 8px; border-left: 1px solid var(--ink); justify-items: center; }
+  .stats > div:first-child { padding-left: 0; }
+  .stats > div:last-child { padding-right: 0; }
+  .stats dt { font-size: 23px; }
+  .stats dd { font-size: 10px; letter-spacing: 0; white-space: nowrap; }
+}
+
+/* „Číst více“: na počítači skryté, na mobilu text zkrácený na 4 řádky */
+.read-more { display: none; }
+
+@media (max-width: 900px) {
+  .collapsible:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+  .read-more {
+    display: inline-flex; margin: -10px 0 26px; padding: 0 0 3px; border: 0; border-bottom: 1px solid var(--accent);
+    background: none; color: var(--accent); font: 400 13px var(--narrow); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+  }
+}
+
+/* mobil: harmonogram ve třech sloupcích vedle sebe */
+@media (max-width: 640px) {
+  .timeline-band__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; border-right: 1px solid var(--terracotta); }
+  .timeline-band__steps li {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+    justify-items: center;
+    gap: 6px;
+    padding: 16px 6px 18px;
+    border-bottom: 0;
+    border-left: 1px solid var(--terracotta);
+    text-align: center;
+  }
+  .timeline-band__label, .timeline-band__steps strong, .timeline-band__steps em, .timeline-band__steps p { grid-area: auto; }
+  .timeline-band__label { margin: 0; font-size: 10px; letter-spacing: .02em; }
+  .timeline-band__steps strong { margin-top: 6px; font-size: 16px; }
+  .timeline-band__steps em { font-size: 24px; }
+  .timeline-band__steps p { margin-top: 4px; font-size: 11.5px; line-height: 1.45; }
+}

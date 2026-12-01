@@ -48,11 +48,21 @@
 /* --- Tlačítka pater --- */
 
 /* Patra ve sloupci vlevo od obrázku */
+/* Širší než obsah stránky (jako olympstrahov.cz): tlačítka pater vlevo od nadpisu,
+   fotka začíná v úrovni nadpisu a přesahuje doprava až k okraji okna (max. +360 px). */
 .picker-layout {
+  --side: 124px;                                                   /* sloupec tlačítek + mezera */
+  --bleed-right: clamp(0px, calc((100vw - 100%) / 2 - 24px), 360px);
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
   align-items: center;
   gap: 28px;
+  width: calc(100% + var(--side) + var(--bleed-right));
+  margin-left: calc(-1 * var(--side));
+}
+
+@media (max-width: 1240px) {
+  .picker-layout { width: auto; margin-left: 0; }
 }
 
 .picker-floors {
@@ -94,11 +104,25 @@
   height: 100%;
   opacity: 0;
   animation:
-    picker-intro-drop .72s cubic-bezier(.22, .61, .36, 1) calc(var(--i) * .17s) both,
-    picker-intro-show .29s linear calc(var(--i) * .17s) both;
+    picker-intro-drop var(--intro-drop, .8s) cubic-bezier(.22, .61, .36, 1) calc(var(--i) * var(--intro-stagger, .25s)) both,
+    picker-intro-show calc(var(--intro-drop, .8s) * .4) linear calc(var(--i) * var(--intro-stagger, .25s)) both;
 }
 
-.image-map.is-intro .image-map__overlay { visibility: hidden; }
+/* obrysy pater se rozsvítí spolu s okolím; klikat jde od začátku rozsvěcení */
+.image-map.is-intro .image-map__overlay {
+  z-index: 1;
+  pointer-events: none;
+  animation: picker-intro-show var(--intro-surround, 1.4s) ease var(--intro-surround-at, 1.5s) both;
+}
+
+.image-map.is-intro.is-intro-ready .image-map__overlay { pointer-events: auto; }
+
+/* okolí domu se objeví až po dopadu střechy */
+.image-map.is-intro { background: #fff; }
+
+.image-map.is-intro .image-map__image {
+  animation: picker-intro-show var(--intro-surround, 1.4s) ease var(--intro-surround-at, 1.5s) both;
+}
 
 .is-picker-intro .picker-floors button { opacity: 0; }
 
@@ -130,18 +154,42 @@
 
 .image-map__overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+/* Štítek patra / bytu – cihlový obdélník (podle olympstrahov.cz) */
+.image-map__tip {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  gap: 10px;
+  min-width: 190px;
+  padding: 16px 22px 18px;
+  transform: translateY(-50%);
+  background: rgba(156, 91, 73, .92);
+  color: #fff;
+  pointer-events: none;
+  animation: picker-tip-in .18s ease both;
+}
+
+.image-map__tip[hidden] { display: none; }
+
+.image-map__tip strong { font: 400 26px/1 var(--display); letter-spacing: .02em; }
+
+.image-map__tip span { font: 500 13px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+
+@keyframes picker-tip-in { from { opacity: 0; transform: translateY(calc(-50% + 6px)); } to { opacity: 1; transform: translateY(-50%); } }
+
+/* oblasti jsou neviditelné, zvýrazní se až při najetí myší (fotka zůstane čistá) */
 .image-map__area polygon {
-  fill: rgba(156, 112, 88, .16);
-  stroke: var(--accent);
+  fill: transparent;
+  stroke: transparent;
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
   outline: none;
-  transition: fill .2s ease;
+  transition: fill .2s ease, stroke .2s ease;
 }
 
 .image-map__area:hover polygon,
-.image-map__area polygon:focus-visible { fill: rgba(156, 112, 88, .45); }
+.image-map__area polygon:focus-visible { fill: rgba(184, 121, 104, .55); stroke: var(--accent); }
 
 .image-map__area.is-selected polygon { fill: rgba(38, 48, 43, .45); stroke: var(--ink); }
 
@@ -303,7 +351,7 @@
   .picker-page { padding-top: 48px; }
   .picker-page__heading { flex-direction: column; align-items: stretch; }
   .picker-back { justify-content: center; }
-  .picker-layout { grid-template-columns: 1fr; gap: 14px; }
+  .picker-layout { grid-template-columns: 1fr; gap: 14px; width: auto; margin-left: 0; }
   .picker-floors { grid-auto-flow: column; justify-content: start; }
   .picker-detail { grid-template-columns: 1fr; }
   .picker-detail__media { min-height: 240px; order: -1; }
@@ -535,3 +583,301 @@
 .picker-detail__rooms li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; font-variant-numeric: tabular-nums; }
 
 .picker-detail__rooms-note { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+
+/* ==========================================================================
+   Ceník / tabulka – písmo a rozmístění podle olympstrahov.cz
+   (obsah a barvy stavů beze změny)
+   ========================================================================== */
+.picker-table__heading { display: flex; flex-direction: column-reverse; gap: 22px; margin-bottom: 44px; }
+
+.picker-table h2 { font: 400 clamp(48px, 6vw, 76px)/1 var(--display); letter-spacing: .005em; text-transform: uppercase; }
+
+.picker-table__heading .eyebrow { margin: 0; color: var(--ink); font: 500 20px/1.2 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+
+.table-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.table-filters legend,
+.table-filters__select > span {
+  margin-bottom: 12px;
+  color: var(--ink);
+  font: 500 14px/1 var(--display);
+  letter-spacing: .02em;
+}
+
+.filter-chips { gap: 8px; }
+
+.filter-chips span, .filter-toggle span {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  font: 400 15px/1 var(--narrow);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.table-filters__select select {
+  min-width: 150px;
+  min-height: 48px;
+  padding: 0 42px 0 10px;
+  border: 1px solid var(--ink);
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='15'%3E%3Cpath d='M6 0v14M1 9l5 5 5-5' fill='none' stroke='%23171717' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 14px center;
+  font: 400 17px var(--serif);
+}
+
+.table-filters__toggles { gap: 20px; }
+
+.table-filters__summary { min-height: 70px; }
+
+.table-filters__summary p { font: 400 14px var(--serif); }
+
+.table-filters__summary button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0 22px;
+  border: 1px solid var(--ink);
+  font: 400 15px/1 var(--narrow);
+  letter-spacing: .14em;
+}
+
+.picker-table table { font: 400 17px/1.3 var(--serif); }
+
+.picker-table th, .picker-table td { padding: 13px 12px; text-align: center; }
+
+.picker-table thead th {
+  padding-bottom: 12px;
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font: 500 14px/1 var(--display);
+  letter-spacing: .02em;
+}
+
+.picker-table thead th:first-child,
+.picker-table tbody th { padding-left: 0; text-align: left; }
+
+.picker-table thead th button { gap: 10px; }
+
+.picker-table thead th button::after,
+.picker-table thead th[aria-sort] button::after { content: none; }
+
+.picker-table thead th button::before { color: var(--ink); font-family: var(--text, sans-serif); content: "↓"; }
+
+.picker-table thead th[aria-sort] button { color: var(--accent); }
+
+.picker-table thead th[aria-sort="ascending"] button::before { color: var(--accent); content: "↓"; }
+
+.picker-table thead th[aria-sort="descending"] button::before { color: var(--accent); content: "↑"; }
+
+.picker-table tbody th { font-weight: 400; }
+
+.picker-table__price { font-weight: 400; }
+
+.picker-table td .picker-table__status { justify-content: center; }
+
+/* Detail bytu s kartou: karta celá přes celou šířku nahoře, pod ní jen údaje, které na kartě nejsou */
+.picker-detail:has(.picker-detail__media.is-plan) { grid-template-columns: 1fr; }
+
+.picker-detail__media.is-plan { order: -1; min-height: 0; border-bottom: 1px solid var(--line); }
+
+.picker-detail__media.is-plan img { position: static; display: block; width: 100%; height: auto; }
+
+.picker-detail__media.is-plan figcaption { display: none; }
+
+.picker-detail:has(.is-plan) .picker-detail__info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 56px;
+  align-items: start;
+}
+
+.picker-detail:has(.is-plan) .picker-detail__info > .eyebrow,
+.picker-detail:has(.is-plan) .picker-detail__status,
+.picker-detail:has(.is-plan) .picker-detail__info h2,
+.picker-detail:has(.is-plan) .picker-detail__specs { grid-column: 1; }
+
+.picker-detail:has(.is-plan) .picker-detail__price,
+.picker-detail:has(.is-plan) .picker-detail__actions,
+.picker-detail:has(.is-plan) .picker-detail__phone { grid-column: 2; }
+
+.picker-detail:has(.is-plan) .picker-detail__price { grid-row: 1 / span 3; align-self: end; }
+
+@media (max-width: 800px) {
+  .picker-detail:has(.is-plan) .picker-detail__info { grid-template-columns: 1fr; }
+  .picker-detail:has(.is-plan) .picker-detail__info > * { grid-column: 1 !important; grid-row: auto !important; }
+}
+
+/* ==========================================================================
+   Detail bytu – půdorys vlevo, přehled vpravo (podle olympstrahov.cz)
+   ========================================================================== */
+.unit-detail { margin-top: 70px; padding-top: 22px; border-top: 1px solid var(--line); animation: picker-in-right .35s ease both; }
+
+.unit-detail[hidden] { display: none; }
+
+.unit-detail__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 44px; margin-bottom: 44px; }
+
+.unit-detail__crumb { margin-right: auto; color: var(--accent); font: 400 15px var(--display); letter-spacing: .02em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; }
+
+.unit-detail__nav button {
+  padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer;
+  font: 400 15px var(--display); letter-spacing: .02em; text-transform: uppercase;
+}
+
+.unit-detail__nav button:hover { color: var(--accent); }
+
+.unit-detail__nav button[hidden] { display: none; }
+
+.unit-detail__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 300px); gap: 40px 72px; align-items: start; }
+
+.unit-detail__plan { margin: 0; display: grid; place-items: center; }
+
+.unit-detail__plan img { display: block; width: 100%; max-height: 640px; object-fit: contain; }
+
+.unit-detail__plan.is-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+.unit-detail__info { display: grid; gap: 22px; }
+
+.unit-detail__head { display: grid; gap: 10px; padding: 16px 22px 18px; background: var(--accent); color: #fff; }
+
+.unit-detail__head h2 { margin: 0; font: 500 28px/1.1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+
+.unit-detail__head p { margin: 0; font: 400 17px/1.2 var(--display); }
+
+.unit-detail__status { display: flex; align-items: center; gap: 12px; text-transform: uppercase; letter-spacing: .04em; }
+
+/* barva kolečka podle stavu: volný zelená, rezervováno žlutá, prodáno červená */
+.unit-detail__status::before { width: 22px; height: 22px; border: 2px solid rgba(255, 255, 255, .85); border-radius: 50%; background: #3fa55b; content: ""; }
+
+.unit-detail__status[data-status="rezervovano"]::before { background: #f0b429; }
+
+.unit-detail__status[data-status="prodano"]::before { background: #d64033; }
+
+.unit-detail__price { display: grid; gap: 6px; padding: 14px 22px 16px; border: 1px solid var(--accent); color: var(--accent); }
+
+.unit-detail__price strong { font: 500 28px/1.1 var(--display); letter-spacing: .01em; }
+
+.unit-detail__price span { font: 400 16px var(--display); text-transform: uppercase; letter-spacing: .03em; }
+
+.unit-detail__rooms { width: 100%; border-collapse: collapse; font: 400 15px/1.3 var(--display); font-variant-numeric: tabular-nums; }
+
+.unit-detail__rooms td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+
+.unit-detail__rooms td:first-child { width: 46px; color: var(--muted); }
+
+.unit-detail__rooms td:last-child { text-align: right; white-space: nowrap; }
+
+.unit-detail__rooms tr.is-sum td { padding: 12px 0; }
+
+.unit-detail__rooms tr.is-sum td:nth-child(2) { text-transform: uppercase; letter-spacing: .02em; }
+
+.unit-detail__note { margin: -12px 0 0; color: var(--muted); font-size: 12px; }
+
+.unit-detail__note:empty { display: none; }
+
+.unit-detail__actions { display: grid; gap: 12px; margin-top: 10px; }
+
+.unit-btn {
+  display: flex; min-height: 50px; align-items: center; justify-content: center;
+  border: 1px solid var(--ink); color: var(--ink); text-decoration: none;
+  font: 400 16px/1 var(--narrow); letter-spacing: .14em; text-transform: uppercase;
+  transition: background .2s ease, color .2s ease;
+}
+
+.unit-btn:hover { background: var(--ink); color: #fff; }
+
+.unit-btn--dark { background: var(--ink); color: #fff; }
+
+.unit-btn--dark:hover { background: var(--accent); border-color: var(--accent); }
+
+.unit-btn[hidden] { display: none; }
+
+.unit-detail__phone { color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 860px) {
+  .unit-detail__grid { grid-template-columns: 1fr; }
+  .unit-detail__nav { gap: 10px 22px; }
+  .unit-detail__crumb { width: 100%; }
+}
+
+/* ==========================================================================
+   Mobilní optimalizace výběru bytu
+   ========================================================================== */
+@media (max-width: 640px) {
+  .picker-page { padding-top: 40px; }
+
+  /* půdorys patra: větší a posuvný do strany, aby šly byty trefit prstem */
+  .picker-stage:has(.image-map__area--unit) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .picker-stage:has(.image-map__area--unit) .image-map { min-width: 760px; }
+  .picker-stage:has(.image-map__area--unit)::after {
+    display: block; position: sticky; left: 0; padding: 8px 0 0;
+    color: var(--muted); font: 400 12px var(--serif); content: "← Půdorys lze posunout do strany →";
+  }
+
+  /* štítek bytu/patra menší */
+  .image-map__tip { min-width: 0; padding: 10px 14px 12px; gap: 6px; }
+  .image-map__tip strong { font-size: 20px; }
+  .image-map__tip span { font-size: 11px; }
+
+  /* detail bytu */
+  .unit-detail { margin-top: 48px; }
+  .unit-detail__nav { margin-bottom: 24px; }
+  .unit-detail__plan img { max-height: 420px; }
+
+  /* tabulka: bez sloupců terasa / předzahrádka, menší písmo */
+  .picker-table h2 { font-size: clamp(38px, 11vw, 52px); }
+  .picker-table table { min-width: 0; font-size: 15px; }
+  .picker-table th, .picker-table td { padding: 11px 6px; }
+  .picker-table thead th { font-size: 12px; }
+  .picker-table thead th button { gap: 4px; }
+  .picker-table th:nth-child(5), .picker-table td:nth-child(5),
+  .picker-table th:nth-child(6), .picker-table td:nth-child(6) { display: none; }
+  .picker-table td .picker-table__status { font-size: 0; gap: 0; }        /* jen barevná tečka */
+  .picker-table td .picker-table__status::before { margin: 0; }
+
+  /* filtry pod sebou přes celou šířku */
+  .table-filters { gap: 18px; }
+  .table-filters__select, .table-filters__select select { width: 100%; }
+  .table-filters__toggles { width: 100%; gap: 10px; }
+  .filter-toggle { flex: 1; }
+  .filter-toggle span { width: 100%; justify-content: center; padding: 0 10px; letter-spacing: .08em; }
+}
+
+@media (max-width: 640px) {
+  .hide-mobile { display: none; }
+  .picker-table table { font-size: 14px; }
+  .picker-table th, .picker-table td { padding: 11px 4px; }
+  .picker-table__price { white-space: nowrap; }
+}
+
+/* mobil: stav jako tečka u čísla bytu, sloupec Stav skrytý */
+@media (max-width: 640px) {
+  .picker-table th:nth-child(8), .picker-table td:nth-child(8) { display: none; }
+  .picker-table tbody th { white-space: nowrap; }
+  .picker-table tbody th::after {
+    display: inline-block; width: 7px; height: 7px; margin-left: 6px; vertical-align: middle;
+    border-radius: 50%; background: #64836a; content: "";
+  }
+  .picker-table tbody tr[data-status="rezervovano"] th::after { background: #c49a3a; }
+  .picker-table tbody tr[data-status="prodano"] th::after { background: #b04a3c; }
+}
+
+/* venkovní plochy bytu – zvýrazní se spolu s bytem (o něco světleji) */
+.image-map__area path.venkovni { fill: transparent; cursor: pointer; transition: fill .2s ease; }
+
+.image-map__area:hover path.venkovni,
+.image-map__area:focus-within path.venkovni { fill: rgba(184, 121, 104, .28); }
+
+.image-map__area:hover path.venkovni--predzahradka,
+.image-map__area:focus-within path.venkovni--predzahradka { fill: rgba(122, 150, 96, .32); }
+
+.image-map__area.is-selected path.venkovni { fill: rgba(156, 91, 73, .3); }
+
+.image-map__area.is-selected path.venkovni--predzahradka { fill: rgba(122, 150, 96, .38); }

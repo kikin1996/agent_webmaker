@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor pater · Mariánská</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #f4f2ee; --panel: #fff; --line: #ddd7ce; --ink: #171717; --muted: #6f6b64; --accent: #9c5b49;
+    --display: "Barlow Semi Condensed", "Arial Narrow", sans-serif; --text: "Barlow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--text); display: grid; grid-template-columns: 310px minmax(0, 1fr); }
+  aside { background: var(--panel); border-right: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+  h1 { margin: 0; font: 600 20px/1.1 var(--display); letter-spacing: .04em; text-transform: uppercase; }
+  .lbl { font: 600 11px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .help { margin: 0; padding: 0 0 0 16px; color: var(--muted); font-size: 13px; display: grid; gap: 3px; }
+  .lines { display: grid; gap: 6px; }
+  .ln { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 9px 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .ln[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
+  .swatch { width: 22px; height: 4px; border-radius: 2px; }
+  .ln strong { font: 600 15px var(--display); letter-spacing: .03em; }
+  .ln span.count { color: var(--muted); font-size: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  button.btn, a.btn { font: 600 13px var(--display); letter-spacing: .06em; padding: 8px 12px; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; }
+  button.btn.primary { background: var(--ink); color: #fff; }
+  button.btn:hover, a.btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  textarea { width: 100%; min-height: 130px; font: 12px/1.4 ui-monospace, Consolas, monospace; border: 1px solid var(--line); padding: 8px; resize: vertical; }
+  .status { min-height: 1.4em; font-size: 13px; color: var(--accent); margin: 0; }
+  .cursor { font: 500 13px ui-monospace, Consolas, monospace; color: var(--muted); margin: 4px 0 0; }
+  main { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  .toolbar label { display: flex; gap: 6px; align-items: center; }
+  .stage-wrap { overflow: auto; }
+  .stage { position: relative; width: 100%; }
+  .stage img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  .vertex { cursor: grab; }
+  .vlabel { font-family: var(--display); font-weight: 600; paint-order: stroke; stroke: #fff; pointer-events: none; }
+</style>
+</head>
+<body>
+<aside>
+  <div>
+    <h1>Editor pater</h1>
+    <p class="cursor" id="cursor">Kurzor: –</p>
+  </div>
+
+  <div>
+    <p class="lbl">Hranice, kterou upravuješ</p>
+    <div class="lines" id="lines"></div>
+  </div>
+
+  <div>
+    <p class="lbl">Ovládání</p>
+    <ul class="help">
+      <li>Hranice jde <b>zleva doprava</b>; mezi dvěma hranicemi je patro (barevný pás). 3. NP sahá i se střechou až po obrys střechy.</li>
+      <li><b>Táhni</b> bod = posunout</li>
+      <li><b>Klik</b> do fotky = přidat bod (vloží se do nejbližšího úseku, u konce čáry na konec)</li>
+      <li>Přetažený bod si drží pořadí – čára se nepřeskládá</li>
+      <li><b>Pravý klik</b> na bod = smazat</li>
+      <li><b>Shift</b> při tažení = jen svisle, <b>Alt</b> = bez přichycení</li>
+      <li><b>Ctrl + Z</b> = zpět · <b>Ctrl + kolečko</b> = zoom</li>
+    </ul>
+  </div>
+
+  <div class="row">
+    <button class="btn" id="undo" type="button">Zpět</button>
+    <button class="btn" id="straight" type="button" title="Smaže vnitřní body, nechá jen krajní">Vyrovnat čáru</button>
+  </div>
+
+  <div>
+    <p class="lbl">Výsledek</p>
+    <div class="row" style="margin-bottom:8px">
+      <button class="btn primary" id="save" type="button">Uložit</button>
+      <button class="btn" id="copy" type="button">Kopírovat</button>
+      <a class="btn" href="../vyber-bytu.html" target="_blank" rel="noopener">Výběr bytu ↗</a>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <textarea id="out" readonly aria-label="Souřadnice hranic"></textarea>
+  </div>
+</aside>
+
+<main>
+  <div class="toolbar">
+    <label>Zoom <input type="range" id="zoom" min="100" max="400" step="25" value="100"> <span id="zoomv">100 %</span></label>
+    <label><input type="checkbox" id="bands" checked> Barevná patra</label>
+    <span class="cursor" style="margin:0">Souřadnice v pixelech fotky (2560 × 1438).</span>
+  </div>
+  <div class="stage-wrap" id="wrap">
+    <div class="stage" id="stage">
+      <img id="img" src="../img/vizualizace/ex-4-picker.webp" alt="Fotka domu pro výběr patra">
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+</main>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const LINE_META = [
+  { name: "Spodní hrana domu", color: "#f2a541" },
+  { name: "1. NP / 2. NP", color: "#3bb273" },
+  { name: "2. NP / 3. NP", color: "#2e86ab" },
+  { name: "Obrys střechy", color: "#d1495b" }
+];
+const BAND_META = [
+  { name: "1. NP", color: "#3bb273" }, { name: "2. NP", color: "#2e86ab" },
+  { name: "3. NP + střecha", color: "#d1495b" }
+];
+let lines = [];             // [[x,y],…] pro každou hranici
+let active = 0;
+let history = [];
+let dirty = false;
+const svg = document.getElementById("svg"), img = document.getElementById("img");
+const $ = (id) => document.getElementById(id);
+const parsePts = (s) => s.trim() ? s.trim().split(/\s+/).map((p) => p.split(",").map(Number)) : [];
+const ptsStr = (pts) => pts.map((p) => p.join(",")).join(" ");
+const snapshot = () => { history.push(JSON.stringify(lines)); if (history.length > 300) history.shift(); dirty = true; };
+// Nový bod: za konec / před začátek čáry, jinak do nejbližšího úseku
+function insertPoint(pts, p) {
+  if (pts.length < 2) { pts.push(p); return; }
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  let best = -1, bd = Infinity;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1;
+    const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L;
+    if (t < 0 || t > 1) continue;
+    const d = Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]);
+    if (d < bd) { bd = d; best = i + 1; }
+  }
+  const dStart = dist(p, pts[0]), dEnd = dist(p, pts[pts.length - 1]);
+  if (best === -1 || Math.min(dStart, dEnd) < bd) {
+    if (dStart < dEnd) pts.unshift(p); else pts.push(p);
+  } else {
+    pts.splice(best, 0, p);
+  }
+}
+
+async function load() {
+  try {
+    const r = await fetch("souradnice-pater.json", { cache: "no-store" });
+    if (r.ok) { const d = await r.json(); if (d.lines) lines = [...d.lines.slice(0, 3), d.roof].map(parsePts); }
+  } catch {}
+  if (!lines.length) {
+    const src = await (await fetch("../picker.js", { cache: "no-store" })).text();
+    const block = src.match(/lines:\s*\[([\s\S]*?)\]/)[1];
+    lines = [...block.matchAll(/"([^"]+)"/g)].map((m) => parsePts(m[1])).slice(0, 3);
+    const roof = src.match(/roof:\s*"([^"]+)"/);
+    lines.push(roof ? parsePts(roof[1]) : []);
+  }
+  renderList(); draw(); output();
+}
+
+function renderList() {
+  $("lines").innerHTML = lines.map((pts, i) => `
+    <button type="button" class="ln" data-i="${i}" aria-pressed="${i === active}">
+      <span class="swatch" style="background:${LINE_META[i].color}"></span>
+      <strong>${LINE_META[i].name}</strong><span class="count">${pts.length} bodů</span>
+    </button>`).join("");
+}
+$("lines").addEventListener("click", (e) => {
+  const b = e.target.closest(".ln"); if (!b) return;
+  active = Number(b.dataset.i); renderList(); draw();
+});
+
+function draw() {
+  if (!img.naturalWidth || !lines.length) return;
+  const W = img.naturalWidth, H = img.naturalHeight;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const s = W / img.clientWidth;
+  svg.replaceChildren();
+  if ($("bands").checked) {
+    for (let i = 0; i < lines.length - 1; i++) {
+      const p = document.createElementNS(NS, "polygon");
+      p.setAttribute("points", ptsStr([...lines[i], ...[...lines[i + 1]].reverse()]));
+      p.setAttribute("fill", BAND_META[i].color); p.setAttribute("fill-opacity", .22);
+      p.style.pointerEvents = "none";
+      svg.append(p);
+      const cx = lines[i].concat(lines[i + 1]).reduce((a, q) => a + q[0], 0) / (lines[i].length + lines[i + 1].length);
+      const cy = lines[i].concat(lines[i + 1]).reduce((a, q) => a + q[1], 0) / (lines[i].length + lines[i + 1].length);
+      const t = document.createElementNS(NS, "text");
+      t.setAttribute("x", cx); t.setAttribute("y", cy); t.setAttribute("font-size", 22 * s);
+      t.setAttribute("fill", BAND_META[i].color); t.setAttribute("text-anchor", "middle");
+      t.classList.add("vlabel"); t.style.strokeWidth = 4 * s; t.textContent = BAND_META[i].name;
+      svg.append(t);
+    }
+  }
+  lines.forEach((pts, i) => {
+    const pl = document.createElementNS(NS, "polyline");
+    pl.setAttribute("points", ptsStr(pts)); pl.setAttribute("fill", "none");
+    pl.setAttribute("stroke", LINE_META[i].color); pl.setAttribute("stroke-width", (i === active ? 4 : 2) * s);
+    pl.setAttribute("stroke-opacity", i === active ? 1 : .7);
+    pl.style.pointerEvents = "none";
+    svg.append(pl);
+  });
+  const c = LINE_META[active].color;
+  lines[active].forEach(([x, y], k) => {
+    const v = document.createElementNS(NS, "circle");
+    v.setAttribute("cx", x); v.setAttribute("cy", y); v.setAttribute("r", 8 * s);
+    v.setAttribute("fill", "#fff"); v.setAttribute("stroke", c); v.setAttribute("stroke-width", 3 * s);
+    v.classList.add("vertex"); v.dataset.k = k;
+    svg.append(v);
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", x + 11 * s); t.setAttribute("y", y - 11 * s); t.setAttribute("font-size", 14 * s);
+    t.setAttribute("fill", c); t.classList.add("vlabel"); t.style.strokeWidth = 3 * s;
+    t.textContent = `${x},${y}`;
+    svg.append(t);
+  });
+}
+
+function toImg(e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  const m = p.matrixTransform(svg.getScreenCTM().inverse());
+  return [Math.round(m.x), Math.round(m.y)];
+}
+// přichycení: k bodům jiných hranic a ke svislicím krajních bodů (x1 / x2)
+function snap(pt) {
+  const s = img.naturalWidth / img.clientWidth, tol = 12 * s;
+  let best = pt, bd = tol;
+  lines.forEach((pts, i) => { if (i === active) return; pts.forEach((q) => {
+    const d = Math.hypot(q[0] - pt[0], q[1] - pt[1]); if (d < bd) { bd = d; best = [...q]; }
+  }); });
+  if (best !== pt) return best;
+  const xs = new Set(lines.flatMap((pts, i) => i === active || !pts.length ? [] : [pts[0][0], pts[pts.length - 1][0]]));
+  for (const x of xs) if (Math.abs(x - pt[0]) < tol) return [x, pt[1]];
+  return pt;
+}
+
+let drag = null, moved = false, startPt = null;
+svg.addEventListener("pointerdown", (e) => {
+  if (e.button !== 0) return;
+  const v = e.target.closest(".vertex");
+  if (v) { snapshot(); drag = Number(v.dataset.k); startPt = [...lines[active][drag]]; moved = false; svg.setPointerCapture(e.pointerId); e.preventDefault(); }
+});
+svg.addEventListener("pointermove", (e) => {
+  const p = toImg(e);
+  $("cursor").textContent = `Kurzor: ${p[0]}, ${p[1]}`;
+  if (drag === null) return;
+  moved = true;
+  let q = e.altKey ? p : snap(p);
+  if (e.shiftKey) q = [startPt[0], q[1]];
+  lines[active][drag] = q;
+  draw(); output();
+});
+svg.addEventListener("pointerup", (e) => {
+  if (drag !== null) {
+    // přetažený bod si drží své pořadí (žádné přeřazování podle x)
+    if (!moved) history.pop();
+    drag = null; renderList(); draw(); output(); return;
+  }
+  if (e.button !== 0 || e.target.closest(".vertex")) return;
+  snapshot();
+  insertPoint(lines[active], e.altKey ? toImg(e) : snap(toImg(e)));
+  renderList(); draw(); output();
+});
+svg.addEventListener("contextmenu", (e) => {
+  const v = e.target.closest(".vertex"); if (!v) return;
+  e.preventDefault(); snapshot();
+  lines[active].splice(Number(v.dataset.k), 1);
+  renderList(); draw(); output();
+});
+
+function undo() { if (!history.length) return; lines = JSON.parse(history.pop()); renderList(); draw(); output(); }
+$("undo").addEventListener("click", undo);
+document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undo(); } });
+$("straight").addEventListener("click", () => {
+  const pts = lines[active]; if (pts.length <= 2) return;
+  snapshot(); lines[active] = [pts[0], pts[pts.length - 1]];
+  renderList(); draw(); output();
+});
+
+function output() {
+  const body = lines.slice(0, -1).map((p) => `      "${ptsStr(p)}"`).join(",\n");
+  $("out").value = `lines: [\n${body}\n    ],\n    roof: "${ptsStr(lines[lines.length - 1])}"`;
+}
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("out").value); } catch { $("out").select(); document.execCommand("copy"); }
+  $("status").textContent = "Zkopírováno.";
+});
+$("save").addEventListener("click", async () => {
+  const short = lines.findIndex((p) => p.length < 2);
+  if (short >= 0) { $("status").textContent = `„${LINE_META[short].name}“ potřebuje aspoň 2 body.`; return; }
+  try {
+    const r = await fetch("/__save-souradnice", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ image: "img/vizualizace/ex-4-picker.webp", size: [img.naturalWidth, img.naturalHeight],
+        lines: lines.slice(0, -1).map(ptsStr), roof: ptsStr(lines[lines.length - 1]), saved: new Date().toISOString() }) });
+    if (!r.ok) throw 0;
+    dirty = false;
+    $("status").textContent = `Uloženo (${new Date().toLocaleTimeString("cs-CZ")}). Napiš Claudovi, ať to převezme.`;
+  } catch {
+    $("status").textContent = "Uložení selhalo – běží server tools/serve.mjs? Použij Kopírovat.";
+  }
+});
+window.addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
+
+function setZoom(z) { $("zoom").value = z; $("zoomv").textContent = z + " %"; $("stage").style.width = z + "%"; requestAnimationFrame(draw); }
+$("zoom").addEventListener("input", (e) => setZoom(Number(e.target.value)));
+$("wrap").addEventListener("wheel", (e) => {
+  if (!e.ctrlKey) return; e.preventDefault();
+  setZoom(Math.min(400, Math.max(100, Number($("zoom").value) + (e.deltaY < 0 ? 25 : -25))));
+}, { passive: false });
+$("bands").addEventListener("change", draw);
+window.addEventListener("resize", draw);
+img.addEventListener("load", draw);
+if (img.complete) draw();
+load();
+</script>
+</body>
+</html>
