@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Semi+Condensed:wght@400;500&family=Gelasio:ital,wght@0,400;0,500;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Semi+Condensed:wght@400;500&family=Gelasio:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap");
 
 /* ==========================================================================
    Apartmány Mariánská — hlavní styly (sdílené i se stránkou Výběr bytu)
@@ -1065,4 +1065,42 @@ svg.button__arrow, .link-arrow__icon { width: 15px; height: 10px; flex: none; fi
   .timeline-band__steps strong { margin-top: 6px; font-size: 16px; }
   .timeline-band__steps em { font-size: 24px; }
   .timeline-band__steps p { margin-top: 4px; font-size: 11.5px; line-height: 1.45; }
+}
+
+/* úvod: „Blíž přírodě“ psacím písmem v cihlově červené */
+.hero__line--display {
+  margin-bottom: 4px;
+  color: #d98a72;
+  font: 400 clamp(75px, 7.3vw, 107px)/1 "Great Vibes", "Brush Script MT", cursive;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .35);
+}
+
+@media (max-width: 900px) {
+  .hero__line--display { font-size: 70px; }
+}
+
+/* mobil: čtyři výhody (Standardy) v jedné řadě vedle sebe, malé kruhy */
+@media (max-width: 640px) {
+  .features { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0; margin-top: 48px; }
+  .features li { gap: 10px; padding: 0 4px; border-left: 1px solid var(--terracotta); font-size: 9.5px; line-height: 1.35; letter-spacing: .04em; align-content: start; }
+  .features li:first-child, .features li:nth-child(3) { border-left: 1px solid var(--terracotta); }
+  .features li:first-child { border-left: 0; }
+  .features__img { width: 100%; max-width: 72px; height: auto; aspect-ratio: 1; }
+}
+
+/* mobil: fotka (ovál) v sekci Projekt vedle nadpisu „Hory jako domov“ */
+@media (max-width: 640px) {
+  .split__grid { grid-template-columns: 118px minmax(0, 1fr); gap: 0 20px; align-items: center; }
+  .split__copy { display: contents; }
+  .split .geo-figure--pill { grid-column: 1; grid-row: 1 / span 2; width: 100%; max-width: none; margin: 0 !important; }
+  .split__copy > .eyebrow { grid-column: 2; grid-row: 1; align-self: end; margin-bottom: 10px; }
+  .split__copy > .title { grid-column: 2; grid-row: 2; align-self: start; margin: 0; font-size: clamp(30px, 9vw, 40px); }
+  .split__copy > :not(.eyebrow):not(.title) { grid-column: 1 / -1; }
+  .split__copy > .body-text { margin-top: 26px; }
+}
+
+@media (max-width: 640px) {
+  .split__copy > .read-more { justify-self: start; }
 }
