@@ -580,7 +580,7 @@ function renderDetail() {
     `<tr${cls ? ` class="${cls}"` : ""}><td>${code}</td><td>${name}</td><td>${value}</td></tr>`;
   const rows = [];
   if (planUnit) {
-    planUnit.mistnosti.forEach(([code, name, area]) => rows.push(row(code, name.toLowerCase(), approx + formatArea(area))));
+    planUnit.mistnosti.forEach(([code, name, area]) => rows.push(row(code, name.toLowerCase(), area === null ? "" : approx + formatArea(area))));
   }
   rows.push(row("", "Podlahová plocha", formatArea(apartment.area), "is-sum"));
   // venkovní plochy: název z půdorysů (terasa / balkon / předzahrádka), plocha z ceníku

@@ -1,3 +1,6 @@
 
 # plné rozlišení vizualizací (70 MB) – na web se používá img/vizualizace
 podklady/
+
+.vercel
+.env*

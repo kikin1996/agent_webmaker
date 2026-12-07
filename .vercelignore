@@ -1,0 +1,6 @@
+# Nenahrávat na Vercel
+podklady/
+tools/
+plans/
+.claude/
+*.md
