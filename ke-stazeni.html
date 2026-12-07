@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171717">
+    <meta name="description" content="Dokumenty ke stažení – karty apartmánů s půdorysy projektu Apartmány Mariánská v Krušných horách.">
+    <title>Ke stažení — Apartmány Mariánská</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="picker.css">
+    <link rel="stylesheet" href="gallery.css">
+    <script src="script.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="pudorysy/byty.js" defer></script>
+    <script src="ke-stazeni.js" defer></script>
+  </head>
+  <body class="page-downloads">
+    <header class="site-header site-header--solid" id="top">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html" aria-label="Apartmány Mariánská — úvod">
+          <span class="brand__name">MARIÁNSKÁ</span>
+          <span class="brand__eyebrow">APARTMÁNY</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="menu-toggle__label">Menu</span>
+          <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <nav class="navigation" id="primary-navigation" aria-label="Hlavní navigace">
+          <a href="index.html#projekt">Projekt</a>
+          <a href="vyber-bytu.html">Výběr bytu</a>
+          <a href="index.html#lokalita">Lokalita</a>
+          <a href="index.html#standardy">Standardy</a>
+          <a href="index.html#harmonogram">Harmonogram</a>
+          <a href="galerie.html">Galerie</a>
+          <a href="ke-stazeni.html" aria-current="page">Ke stažení</a>
+          <a class="navigation__contact" href="index.html#kontakt">Mám zájem</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="gallery-page section-wrap">
+      <div class="gallery-page__head">
+        <div>
+          <p class="eyebrow">Dokumenty</p>
+          <h1 class="title">Ke stažení</h1>
+        </div>
+      </div>
+
+      <section class="downloads" aria-labelledby="downloads-cards">
+        <h2 class="downloads__title" id="downloads-cards">Karty apartmánů</h2>
+        <p class="body-text body-text--small">Půdorys, rozpis místností a plochy každého apartmánu v PDF.</p>
+        <ul class="downloads__list" id="downloads-list"></ul>
+      </section>
+
+      <p class="disclaimer">Potřebujete jiný dokument? Napište nám přes <a href="index.html#kontakt">kontaktní formulář</a>.</p>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand--footer" href="index.html" aria-label="Apartmány Mariánská — úvod">
+        <span class="brand__eyebrow">APARTMÁNY</span>
+        <span class="brand__name">MARIÁNSKÁ<span class="brand__period">.</span></span>
+      </a>
+      <p>M. Majerové 15 · Mariánská, Jáchymov</p>
+      <a href="https://apartmany-marianska.cz/wp-content/uploads/2023/02/zasady_centralpointkladno.cz_.pdf" target="_blank" rel="noreferrer">Ochrana osobních údajů</a>
+      <span class="site-footer__copyright">© <span id="current-year"></span> Apartmány Mariánská</span>
+    </footer>
+  </body>
+</html>

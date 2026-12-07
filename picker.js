@@ -581,7 +581,6 @@ function renderDetail() {
   const rows = [];
   if (planUnit) {
     planUnit.mistnosti.forEach(([code, name, area]) => rows.push(row(code, name.toLowerCase(), approx + formatArea(area))));
-    rows.push(row("", "Užitná plocha", approx + formatArea(planUnit.plocha), "is-sum"));
   }
   rows.push(row("", "Podlahová plocha", formatArea(apartment.area), "is-sum"));
   // venkovní plochy: název z půdorysů (terasa / balkon / předzahrádka), plocha z ceníku

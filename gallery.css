@@ -78,6 +78,35 @@ body.is-lightbox { overflow: hidden; }
 
 .gallery-teaser__item--wide img { aspect-ratio: 21 / 8; }
 
+/* Ke stažení (ke-stazeni.html) */
+.downloads { margin-bottom: 40px; }
+
+.downloads__title { margin: 0 0 8px; font: 400 15px/1.2 var(--narrow); letter-spacing: .14em; text-transform: uppercase; }
+
+.downloads__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+
+.downloads__item a {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 16px;
+  padding: 18px 4px; border-bottom: 1px solid rgba(0, 0, 0, .15); color: var(--ink); text-decoration: none; transition: background .2s ease;
+}
+
+.downloads__item a:hover { background: var(--cream); }
+
+.downloads__item a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.downloads__name { font: 400 20px/1.2 var(--display); }
+
+.downloads__meta { font: 400 14px var(--narrow); letter-spacing: .04em; opacity: .75; }
+
+.downloads__type { font: 400 13px var(--narrow); letter-spacing: .14em; color: var(--terracotta); }
+
+@media (max-width: 760px) {
+  .downloads__list { grid-template-columns: 1fr; }
+  .downloads__item a { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .downloads__meta { grid-column: 1; grid-row: 2; }
+  .downloads__type { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
+
 @media (max-width: 760px) {
   .gallery-page { padding-top: 44px; }
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
