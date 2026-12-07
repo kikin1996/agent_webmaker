@@ -881,3 +881,19 @@
 .image-map__area.is-selected path.venkovni { fill: rgba(156, 91, 73, .3); }
 
 .image-map__area.is-selected path.venkovni--predzahradka { fill: rgba(122, 150, 96, .38); }
+
+/* tablet: tabulka se vejde celá včetně ceny a stavu */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .hide-mobile { display: none; }
+  .picker-table table { min-width: 0; font-size: 14px; }
+  .picker-table th, .picker-table td { padding: 12px 4px; }
+  .picker-table thead th { font-size: 12px; letter-spacing: 0; }
+  .picker-table thead th button { gap: 4px; }
+}
+
+/* dotyková zařízení: větší plocha odkazů a řazení */
+@media (max-width: 1000px) {
+  .unit-detail__nav button { min-height: 44px; }
+  .unit-detail__phone { padding: 12px 0; }
+  .picker-table thead th button { min-height: 40px; }
+}

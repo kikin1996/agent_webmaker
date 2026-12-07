@@ -539,6 +539,12 @@ function syncSelectedUnit() {
     if (element.tagName === "BUTTON") element.setAttribute("aria-pressed", String(isSelected));
   });
   tableBody.querySelectorAll("tr").forEach((row) => row.classList.toggle("is-selected", row.dataset.unitId === selectedUnit));
+  // mobil: posuvný půdorys se natočí na vybraný byt
+  const area = stage.scrollWidth > stage.clientWidth + 4 && stage.querySelector(".image-map__area--unit.is-selected");
+  if (area) {
+    const box = area.getBoundingClientRect();
+    stage.scrollLeft += box.left + box.width / 2 - stage.getBoundingClientRect().left - stage.clientWidth / 2;
+  }
 }
 
 function updateChrome() {

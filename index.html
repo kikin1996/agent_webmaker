@@ -4,9 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#171717">
-    <meta name="description" content="Čtrnáct moderních apartmánů v Mariánské, v srdci Krušných hor. Najděte své místo pro odpočinek i investici.">
-    <title>Apartmány Mariánská — Klid Krušných hor</title>
-    <link rel="preconnect" href="https://apartmany-marianska.cz">
+    <meta name="description" content="Prodej 14 nových apartmánů 1+kk až 3+kk v Mariánské u Jáchymova. Klínovec 10 km, Boží Dar 7 km. Ceny od 4,79 mil. Kč, nastěhování na podzim 2028.">
+    <title>Apartmány Mariánská | Prodej nových apartmánů v Krušných horách</title>
+    <!-- Náhled při sdílení odkazu. Po přesunu na ostrou doménu změnit adresu. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:site_name" content="Apartmány Mariánská">
+    <meta property="og:title" content="Apartmány Mariánská | Prodej nových apartmánů v Krušných horách">
+    <meta property="og:description" content="Prodej 14 nových apartmánů 1+kk až 3+kk v Mariánské u Jáchymova. Klínovec 10 km, Boží Dar 7 km. Ceny od 4,79 mil. Kč, nastěhování na podzim 2028.">
+    <meta property="og:image" content="https://apartmany-marianska.vercel.app/img/sdileni.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ApartmentComplex","name":"Apartmány Mariánská","description":"Prodej 14 nových apartmánů 1+kk až 3+kk v Mariánské u Jáchymova. Klínovec 10 km, Boží Dar 7 km. Ceny od 4,79 mil. Kč, nastěhování na podzim 2028.","numberOfAccommodationUnits":14,"image":"https://apartmany-marianska.vercel.app/img/sdileni.jpg","telephone":"+420736503190","address":{"@type":"PostalAddress","streetAddress":"M. Majerové 15, Mariánská","postalCode":"363 01","addressLocality":"Jáchymov","addressCountry":"CZ"}}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Semi+Condensed:wght@400;500&family=Gelasio:ital,wght@0,400;0,500;1,400&display=swap">
@@ -45,7 +55,7 @@
     <main>
       <!-- ÚVOD -->
       <section class="hero" aria-labelledby="hero-title">
-        <img class="hero__image" src="img/vizualizace/ex-4.webp" alt="Apartmánový dům Mariánská obklopený lesy Krušných hor" fetchpriority="high">
+        <picture><source media="(max-width: 640px)" srcset="img/vizualizace/ex-4-mobil.webp"><img class="hero__image" src="img/vizualizace/ex-4.webp" alt="Apartmánový dům Mariánská obklopený lesy Krušných hor" fetchpriority="high"></picture>
         <div class="hero__veil"></div>
         <div class="container hero__content">
           <h1 id="hero-title">
@@ -130,37 +140,19 @@
 
       <!-- LOKALITA -->
       <section class="location" id="lokalita" aria-labelledby="location-title">
+        <!-- Skutečná mapa okolí: img/mapa-okoli.svg (1200 × 800). Značky jsou v % mapy podle zeměpisné polohy, vzdálenosti po silnici. -->
         <div class="location__map" aria-hidden="true">
-          <svg class="location__lines" viewBox="0 0 920 630" preserveAspectRatio="xMidYMid slice">
-            <g class="location__contours">
-              <path d="M-20 120C90 80 180 150 290 110S500 40 610 90 820 60 940 100"/>
-              <path d="M-20 170C100 130 200 200 300 160S500 95 620 140 830 110 940 150"/>
-              <path d="M-20 225C110 185 210 250 320 215S520 150 630 195 840 165 940 205"/>
-              <path d="M-20 300C120 270 220 330 340 290S540 230 650 275 850 250 940 285"/>
-              <path d="M-20 370C130 340 240 395 360 360S560 300 670 345 860 320 940 355"/>
-              <path d="M-20 445C140 410 250 470 380 430S570 375 690 420 870 395 940 430"/>
-              <path d="M-20 520C150 490 270 545 400 505S590 455 700 495 880 470 940 505"/>
-              <path d="M-20 590C160 565 280 610 420 580S600 530 720 570 890 545 940 575"/>
-              <ellipse cx="660" cy="150" rx="70" ry="38"/>
-              <ellipse cx="660" cy="150" rx="38" ry="18"/>
-              <ellipse cx="250" cy="250" rx="90" ry="44"/>
-              <ellipse cx="250" cy="250" rx="50" ry="22"/>
-            </g>
-            <g class="location__roads">
-              <path d="M90 630C160 540 230 470 330 410S470 330 520 250 600 120 640 0"/>
-              <path d="M330 410C420 420 520 400 620 430S800 470 920 460"/>
-              <path d="M520 250C600 240 700 230 780 260S880 300 920 300"/>
-              <path d="M330 410C300 330 250 260 200 190S120 60 100 0"/>
-            </g>
-          </svg>
-          <span class="location__place" style="left: 22%; top: 30%">Boží Dar<small>7 km</small></span>
-          <span class="location__place" style="left: 52%; top: 20%">Oberwiesenthal<small>12 km</small></span>
-          <span class="location__place" style="left: 80%; top: 27%">Klínovec<small>10 km</small></span>
-          <span class="location__place" style="left: 88%; top: 58%">Jáchymov<small>6 km</small></span>
-          <span class="location__place" style="left: 30%; top: 84%">Karlovy Vary<small>20 km</small></span>
-          <span class="location__pin" data-reveal="scale"><img src="img/vizualizace/ex-4.webp" alt=""></span>
-          <span class="location__pin-label">Mariánská</span>
+          <div class="location__canvas">
+            <img class="location__terrain" src="img/mapa-okoli.svg" width="1200" height="800" alt="" loading="lazy">
+            <span class="location__place" style="left: 53.6%; top: 23.6%">Boží Dar<small>7 km</small></span>
+            <span class="location__place" style="left: 71.5%; top: 14.9%">Oberwiesenthal<small>12 km</small></span>
+            <span class="location__place" style="left: 70.4%; top: 35.8%">Klínovec<small>10 km</small></span>
+            <span class="location__place" style="left: 55.7%; top: 65.8%">Jáchymov<small>6 km</small></span>
+            <span class="location__exit" style="left: 59%; top: 89%">Karlovy Vary <small>20 km</small> ↓</span>
+            <span class="location__home" style="left: 41.4%; top: 71.9%"><span class="location__photo" data-reveal="scale"><img src="img/vizualizace/ex-4.webp" alt=""></span><b>Mariánská</b></span>
+          </div>
         </div>
+        <p class="location__credit">Mapová data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">přispěvatelé OpenStreetMap</a></p>
         <div class="container location__inner">
           <div class="location__copy">
             <p class="eyebrow eyebrow--light" data-reveal="fade-up">Lokalita</p>
@@ -257,7 +249,7 @@
               </div>
               <div>
                 <p class="eyebrow">Adresa</p>
-                <img class="contact__logo" src="https://apartmany-marianska.cz/wp-content/uploads/2026/05/BP-Logo.png" alt="Broker Point Premium" loading="lazy" width="92" height="74">
+                <img class="contact__logo" src="img/broker-point-premium.png" alt="Broker Point Premium" loading="lazy" width="92" height="74">
                 <address>Broker Point Premium</address>
                 <p class="eyebrow contact__eyebrow-gap">Adresa projektu</p>
                 <address>M. Majerové 15<br>Mariánská, 363 01 Jáchymov</address>
@@ -295,7 +287,7 @@
           <span class="brand__eyebrow">APARTMÁNY</span>
         </a>
         <p class="site-footer__note">Vizualizace jsou orientační. Ceny a dostupnost apartmánů vycházejí z aktuálního ceníku.<br>M. Majerové 15 · Mariánská, 363 01 Jáchymov</p>
-        <a href="https://apartmany-marianska.cz/wp-content/uploads/2023/02/zasady_centralpointkladno.cz_.pdf" target="_blank" rel="noreferrer">Ochrana osobních údajů</a>
+        <a href="dokumenty/ochrana-osobnich-udaju.pdf" target="_blank" rel="noreferrer">Ochrana osobních údajů</a>
         <span class="site-footer__copyright">© <span id="current-year"></span> Apartmány Mariánská</span>
       </div>
     </footer>
