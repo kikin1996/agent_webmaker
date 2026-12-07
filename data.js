@@ -19,8 +19,8 @@ const apartments = [
   { id: "A10", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 41.1, garden: null, terrace: 5.2, cellar: 5.4, price: 6290000, available: true },
   { id: "A11", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 39.5, garden: null, terrace: 15, cellar: 5.4, price: 6590000, available: true },
   { id: "A12", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 44.8, garden: null, terrace: 15, cellar: 7.2, price: 7390000, available: true },
-  { id: "A13", floor: "3NP - podkroví", layout: "1+kk", layoutLabel: "1+kk", area: 29.8, garden: null, terrace: 5.2, cellar: 5, price: 4790000, available: true },
-  { id: "A14", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 43.6, garden: null, terrace: null, cellar: 7.2, price: 6490000, available: true }
+  { id: "A13", floor: "3NP - podkroví", layout: "2+kk", layoutLabel: "2+kk", area: 29.8, garden: null, terrace: 5.2, cellar: 5, price: 4790000, available: true },
+  { id: "A14", floor: "3NP - podkroví", layout: "1+kk", layoutLabel: "1+kk", area: 43.6, garden: null, terrace: null, cellar: 7.2, price: 6490000, available: true }
 ];
 
 const floorLabels = {
